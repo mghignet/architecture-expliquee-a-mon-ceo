@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400">
+<title>Une usine de chaussures : le tronçon central est en travaux, un tapis de dérivation passe au-dessus et la production continue</title>
+<g stroke="#1F2544" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="240" cy="384" rx="226" ry="10" fill="#1F2544" opacity=".1" stroke="none"/>
+  <!-- L'usine et son toit en dents de scie -->
+  <rect x="392" y="44" width="32" height="90" fill="#fff"/><path d="M408 32C400 24 416 16 408 4" fill="none"/>
+  <path d="M24 372V92L132 140V92L240 140V92L348 140V92L456 140V372Z" fill="#EEF0FB"/>
+  <path d="M24 92L132 140M132 92L240 140M240 92L348 140M348 92L456 140" fill="none" stroke-width="16"/><path d="M24 92L132 140M132 92L240 140M240 92L348 140M348 92L456 140" fill="none" stroke="#FF4B3E" stroke-width="7"/>
+  <!-- Tapis en service, de part et d'autre -->
+  <path d="M60 324V366M136 324V366M344 324V366M420 324V366" fill="none" stroke-width="7"/>
+  <rect x="38" y="300" width="124" height="24" rx="12" fill="#56657F"/><rect x="318" y="300" width="124" height="24" rx="12" fill="#56657F"/>
+  <circle cx="54" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="85" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="116" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="146" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="334" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="365" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="396" cy="312" r="4.5" fill="#fff" stroke-width="3"/><circle cx="426" cy="312" r="4.5" fill="#fff" stroke-width="3"/>
+  <!-- Tronçon en travaux -->
+  <rect x="174" y="300" width="132" height="24" rx="12" fill="#fff" stroke-dasharray="4 10"/>
+  <path d="M206 266V366M274 266V366" fill="none"/>
+  <path d="M190 248H290V268H190Z" fill="#fff"/><path d="M200 268L214 248H232L218 268ZM236 268L250 248H268L254 268ZM272 268L286 248H290V268Z" fill="#FF8A3D" stroke="none"/><path d="M190 248H290V268H190Z" fill="none"/>
+  <!-- Dérivation -->
+  <path d="M136 292C176 292 170 208 210 208H270C310 208 304 292 344 292" fill="none" stroke-width="25"/><path d="M136 292C176 292 170 208 210 208H270C310 208 304 292 344 292" fill="none" stroke="#FFCB00" stroke-width="16"/>
+  <path d="M214 201L222 208L214 215M236 201L244 208L236 215M258 201L266 208L258 215" fill="none" stroke-width="4"/>
+  <!-- Robots et chaussures -->
+  <g transform="translate(74 300) scale(0.8 .8)"><path d="M-24 0H24L18 -20H-18Z" fill="#56657F"/><path d="M0 -20L-22 -76L34 -108" fill="none" stroke-width="22"/><path d="M0 -20L-22 -76L34 -108" fill="none" stroke="#FFCB00" stroke-width="12"/><circle cx="0" cy="-22" r="8" fill="#fff"/><circle cx="-22" cy="-76" r="8" fill="#fff"/><path d="M34 -108L52 -92M44 -112L64 -100" fill="none" stroke-width="7"/></g><g transform="translate(406 300) scale(-0.8 .8)"><path d="M-24 0H24L18 -20H-18Z" fill="#56657F"/><path d="M0 -20L-22 -76L34 -108" fill="none" stroke-width="22"/><path d="M0 -20L-22 -76L34 -108" fill="none" stroke="#FFCB00" stroke-width="12"/><circle cx="0" cy="-22" r="8" fill="#fff"/><circle cx="-22" cy="-76" r="8" fill="#fff"/><path d="M34 -108L52 -92M44 -112L64 -100" fill="none" stroke-width="7"/></g>
+  <g transform="translate(120 284) scale(.85)"><path d="M-26 12V-14Q-18 -8 -8 -14L12 -2Q28 0 28 12Z" fill="#fff"/><path d="M-28 12H30V19H-28Z" fill="#fff"/><path d="M-2 -10L-8 -2M6 -5L0 3" fill="none" stroke-width="3"/></g><g transform="translate(240 179) scale(.85)"><path d="M-26 12V-14Q-18 -8 -8 -14L12 -2Q28 0 28 12Z" fill="#FF4B3E"/><path d="M-28 12H30V19H-28Z" fill="#fff"/><path d="M-2 -10L-8 -2M6 -5L0 3" fill="none" stroke-width="3"/></g><g transform="translate(362 284) scale(.85)"><path d="M-26 12V-14Q-18 -8 -8 -14L12 -2Q28 0 28 12Z" fill="#FF4B3E"/><path d="M-28 12H30V19H-28Z" fill="#fff"/><path d="M-2 -10L-8 -2M6 -5L0 3" fill="none" stroke-width="3"/></g>
+  <path d="M168 368L180 334H188L200 368Z" fill="#FF8A3D" stroke-width="4"/><path d="M176 353H192" fill="none" stroke="#fff"/><path d="M280 368L292 334H300L312 368Z" fill="#FF8A3D" stroke-width="4"/><path d="M288 353H304" fill="none" stroke="#fff"/>
+  <rect x="10" y="368" width="460" height="14" fill="#B7C0CE"/>
+</g></svg>

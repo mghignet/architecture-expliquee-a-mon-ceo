@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400">
+<title>Une maison coupée en deux : à gauche le chantier, à droite les pièces où l'on continue de vivre</title>
+<g stroke="#1F2544" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="240" cy="384" rx="226" ry="10" fill="#1F2544" opacity=".1" stroke="none"/>
+  <!-- À gauche, le mur nu et la laine à moitié posée -->
+  <path d="M62 196L240 66V360H62Z" fill="#EFE6D6"/>
+  <path d="M62 196L150 132V360H62Z" fill="#FFE27A"/>
+  <path d="M70 206L142 278M70 246L142 318M70 286L142 358M70 326L102 358M142 160L70 232M142 200L70 272M142 240L70 312M142 280L70 352M142 320L104 358" fill="none" stroke="#D9A400" stroke-width="2.5"/>
+  <g fill="none" stroke="#C9B48E" stroke-width="3"><path d="M160 222H200M212 222H232M160 252H176M188 252H228M160 312H200M212 312H232M160 338H182M196 338H230"/></g>
+  <path d="M150 132V360" fill="none" stroke-width="3.5"/>
+  <!-- À droite, on habite -->
+  <path d="M240 66L418 196V360H240Z" fill="#FFE9E4"/>
+  <!-- Toit : des chevrons nus à gauche, des tuiles à droite -->
+  <path d="M20 206L240 46" fill="none" stroke-width="14"/><path d="M20 206L240 46" fill="none" stroke="#D9A66B" stroke-width="6"/>
+  <path d="M62 196H240M150 196V122M106 196L150 122M196 196L150 122" fill="none" stroke-width="10"/><path d="M62 196H240M150 196V122M106 196L150 122M196 196L150 122" fill="none" stroke="#D9A66B" stroke-width="3.5"/>
+  <path d="M362 136V72H396V160Z" fill="#fff"/><path d="M379 58Q370 48 379 38Q388 28 380 18" fill="none" stroke-width="3.5"/>
+  <path d="M240 30L468 196L456 214L240 60Z" fill="#FF4B3E"/>
+  <path d="M276 58L268 78M312 84L304 104M348 110L340 130M384 136L376 156M420 162L412 182" fill="none" stroke-width="3.5"/>
+  <!-- Murs et dalle -->
+  <path d="M46 200H62V360H46ZM418 200H434V360H418Z" fill="#B7C0CE"/><path d="M34 360H446V378H34Z" fill="#B7C0CE"/>
+  <!-- Le chantier -->
+  <path d="M176 360L196 236M214 360L200 236M182 324H210M187 294H207M192 264H203" fill="none"/>
+  <circle cx="98" cy="340" r="19" fill="#FFCB00"/><path d="M98 340m-9 0a9 9 0 1 1 9 9" fill="none" stroke-width="3.5"/>
+  <path d="M124 358L134 326H140L150 358Z" fill="#FF8A3D" stroke-width="3.5"/><path d="M130 344H144" fill="none" stroke="#fff" stroke-width="4"/>
+  <!-- La bâche qui protège les pièces où l'on vit -->
+  <path d="M240 72Q250 110 240 146T240 218T240 290T240 360" fill="none" stroke="#5CC8F0" stroke-width="9"/><path d="M240 72Q250 110 240 146T240 218T240 290T240 360" fill="none" stroke-width="3" stroke-dasharray="3 9"/>
+  <!-- Le salon -->
+  <rect x="286" y="190" width="58" height="66" rx="3" fill="#CFEFFC"/><path d="M315 190V256M286 223H344" fill="none" stroke-width="3.5"/>
+  <path d="M280 184H350M284 184Q300 214 284 246ZM346 184Q330 214 346 246Z" fill="#6B4FD8" stroke-width="3.5"/>
+  <rect x="370" y="196" width="32" height="26" rx="2" fill="#fff" stroke-width="3.5"/><path d="M375 216L384 206L390 212L397 204" fill="none" stroke="#1F9D6E" stroke-width="3.5"/>
+  <path d="M276 312Q276 296 290 296H356Q370 296 370 312V336H276Z" fill="#3643BA"/><path d="M266 318Q266 308 276 308T286 318V330H360V318Q360 308 370 308T380 318V350H266Z" fill="#5A66D6"/><path d="M276 350V359M370 350V359" fill="none"/>
+  <path d="M402 358V276M392 358H412" fill="none"/><path d="M388 278L394 254H410L416 278Z" fill="#FFCB00"/>
+</g></svg>

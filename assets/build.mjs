@@ -79,6 +79,8 @@ const PROPS = {
     <path d="M-34 -10L-8 -36H30Q36 -36 36 -30V8L10 34Q4 40 -2 34L-34 2Q-40 -4 -34 -10Z" fill="${C.goldLight}" stroke-width="4.5"/>
     <circle cx="22" cy="-22" r="6" fill="${C.paper}" stroke-width="3.5"/>
     <path d="M-14 -4L6 16M-2 -14L16 4" fill="none" stroke-width="4"/>`,
+  wrench: `
+    <path d="M-9 -12V48Q0 60 9 48V-12A26 26 0 0 0 17 -56V-34L0 -25L-17 -34V-56A26 26 0 0 0 -9 -12Z" fill="${C.grey}" stroke-width="4.5"/>`,
   magnifier: `
     <path d="M12 12L36 36" fill="none" stroke-width="13"/>
     <circle cx="-6" cy="-6" r="26" fill="${C.paper}" stroke-width="7"/>
@@ -119,6 +121,7 @@ const MOUTHS = {
   pensive: `<path d="M-9 48Q2 45 10 49" fill="none"/>`,
   awkward: `<path d="M-15 48Q-4 52 4 46Q10 42 15 44" fill="none"/>`,
   flat: `<path d="M-15 48H15" fill="none"/>`,
+  scream: `<ellipse cx="0" cy="51" rx="15" ry="13" fill="${C.mouth}" stroke-width="4"/>`,
 };
 
 const FACES = {
@@ -128,6 +131,7 @@ const FACES = {
   pensive: { brows: "raised", look: [-6, -7], mouth: "pensive" },
   worried: { brows: "worried", look: [0, 3], mouth: "awkward" },
   refusing: { brows: "stern", look: [0, 2], mouth: "flat" },
+  panicked: { brows: "worried", look: [3, -6], mouth: "scream" },
   focused: { brows: "raised", look: [0, 7], mouth: "smile" },
 };
 
@@ -211,6 +215,7 @@ const LEFT_ARMS = {
   holdsWide: { control: [-106, 286], end: [-92, 318], hand: [-92, 320] },
   acrossBelly: { control: [-72, 326], end: [18, 300], hand: [26, 300] },
   thumbsUp: { control: [-108, 296], end: [-100, 244], thumbUp: [-100, 236] },
+  hangs: { control: [-128, 214], end: [-116, 96], hand: [-116, 86] },
 };
 const RIGHT_ARMS = {
   down: { control: [96, 300], end: [102, 350], hand: [104, 360] },
@@ -223,6 +228,7 @@ const RIGHT_ARMS = {
   explains: { control: [122, 276], end: [118, 216], openHand: [120, 204] },
   underChin: { control: [116, 300], end: [40, 228], hand: [34, 216], isOverHead: true },
   thumbsUp: { control: [108, 296], end: [100, 244], thumbUp: [100, 236] },
+  hangs: { control: [136, 170], end: [116, 28], hand: [116, 18] },
 };
 
 const drawArm = ([shoulderX, shoulderY], { control: [cx, cy], end: [ex, ey] }, look) => {
@@ -280,15 +286,24 @@ const GARMENTS = {
     <path d="M-12 282V299M2 282H12L4 299" fill="none" stroke-width="4.5"/>`,
 };
 
-const drawCharacter = ({ look, left, right, face, tilt = 0, props = "", extras = "" }) => {
-  const leftArm = LEFT_ARMS[left];
-  const rightArm = RIGHT_ARMS[right];
-  const rightHand = drawHand(rightArm, look);
-  return `<g transform="translate(215 0)" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+const standingLegs = (look) => `
   <ellipse cx="0" cy="466" rx="78" ry="9" fill="${C.ink}" opacity=".12" stroke="none"/>
   <path d="M-50 356L50 356L54 446L12 446L0 392L-12 446L-54 446Z" fill="${look.pants}"/>
   <path d="M-58 444L-10 444L-8 458Q-8 466 -16 466L-62 466Q-72 466 -68 456Z" fill="${look.shoe}"/>
-  <path d="M58 444L10 444L8 458Q8 466 16 466L62 466Q72 466 68 456Z" fill="${look.shoe}"/>
+  <path d="M58 444L10 444L8 458Q8 466 16 466L62 466Q72 466 68 456Z" fill="${look.shoe}"/>`;
+
+const kickingLegs = (look) => {
+  const shoe = `<path d="M-24 -4L24 -4L26 10Q26 18 18 18L-28 18Q-38 18 -34 8Z" fill="${look.shoe}"/>`;
+  return `
+  <path d="M-50 354L50 354L66 428L24 438L2 392L-58 448L-90 418Z" fill="${look.pants}"/>
+  ${at(-76, 436, 44, 1, shoe)}${at(46, 436, -14, 1, shoe)}`;
+};
+
+const drawCharacter = ({ look, left, right, face, tilt = 0, props = "", extras = "", drawLegs = standingLegs }) => {
+  const leftArm = LEFT_ARMS[left];
+  const rightArm = RIGHT_ARMS[right];
+  const rightHand = drawHand(rightArm, look);
+  return `<g transform="translate(215 0)" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${drawLegs(look)}
   <rect x="-14" y="204" width="28" height="34" fill="${look.skin}"/>
   <path d="M-52 232C-20 222 20 222 52 232L62 362L-62 362Z" fill="${look.shirt}"/>
   <path d="M-16 228Q0 246 16 228Z" fill="${look.skin}" stroke-width="4"/>
@@ -314,6 +329,7 @@ const LOOKS = {
   sellerBlond: { skin: "#F4D6BC", hair: "#E2B24E", hairStyle: "sidePart", shirt: C.paper, pants: C.blueDark, shoe: C.red, garment: "vest" },
   stockist: { skin: C.skin, hair: "#B8502A", hairStyle: "sidePart", shirt: C.greyDark, pants: C.blueDark, shoe: C.cardboard, garment: "safetyVest" },
   accountant: { skin: "#F4D6BC", hair: "#3A2622", hairStyle: "bob", shirt: C.purple, pants: C.ink, shoe: C.ink, hasGlasses: true, hasLashes: true },
+  maintainer: { skin: "#E9B48C", hair: "#24160F", hairStyle: "spiky", shirt: C.goldLight, pants: C.blueDark, shoe: C.paper },
   conway: { skin: "#F4D6BC", hair: "#2B211E", hairStyle: "sidePart", shirt: C.grey, pants: C.greyDark, shoe: C.ink, garment: "suitAndTie", hasLongSleeves: true },
 };
 
@@ -338,6 +354,8 @@ const CHARACTERS = {
   "seller-curls": { look: LOOKS.sellerCurls, left: "down", right: "down", face: "happy", tilt: -4 },
   "seller-blond": { look: LOOKS.sellerBlond, left: "thumbsUp", right: "down", face: "happy", tilt: 4 },
   stockist: { look: LOOKS.stockist, left: "holdsBox", right: "holdsBox", face: "happy", props: at(0, 316, 0, 1, PROPS.box) },
+  // Hangs from the "badly organised" cost curve: his hands follow its slope.
+  "maintainer-hanging": { look: LOOKS.maintainer, left: "hangs", right: "hangs", face: "panicked", tilt: 6, drawLegs: kickingLegs, extras: sweatDrop(-136, 190) + sweatDrop(150, 196) + at(130, 350, 24, 0.95, PROPS.wrench) },
   conway: { look: LOOKS.conway, left: "down", right: "explains", face: "talking", tilt: 4 },
   accountant: { look: LOOKS.accountant, left: "down", right: "forward", face: "happy", tilt: -4, props: at(108, 258, 10, 0.9, PROPS.calculator) },
 };
@@ -368,6 +386,9 @@ const MACHINES = {
   notifications: { color: DOMAIN_COLORS.notifications, face: "happy", prop: PROPS.envelope },
   payment: { color: DOMAIN_COLORS.payment, face: "happy", prop: PROPS.banknote },
   "payment-refusing": { color: DOMAIN_COLORS.payment, face: "refusing", prop: PROPS.banknote },
+  // The duplicates built by a second team: same role, another shade.
+  "contracts-duplicate": { color: "#8E9BF2", face: "happy", prop: PROPS.contract },
+  "payment-duplicate": { color: "#8AD3AE", face: "happy", prop: PROPS.banknote },
   sales: { color: DOMAIN_COLORS.sales, face: "worried", prop: PROPS.priceTag, extras: sweatDrop(96, -84) },
   adapter: { color: C.grey, face: "worried", extras: sweatDrop(96, -84) },
   fraud: { color: DOMAIN_COLORS.fraud, face: "pensive", prop: PROPS.magnifier },

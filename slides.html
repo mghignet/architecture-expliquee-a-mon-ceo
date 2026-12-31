@@ -79,11 +79,21 @@
   .hint kbd { display: inline-block; min-width: 1.6em; padding: 2px 8px; margin: 0 2px; border: 1px solid var(--muted); border-bottom-width: 3px; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-align: center; }
   .side-note { font-family: var(--hand); font-size: 28px; line-height: 1.15; color: var(--brand); rotate: -2.5deg; }
   .side-note.warn { color: var(--alert); }
+  .side-note.good { color: var(--new); }
+  .side-note.quiet { color: #7b8196; }
 
   /* Page de titre : titre à gauche, grand aplat jaune à droite avec le symbole seul. */
   .title { justify-content: center; gap: 24px; padding: 60px 500px 40px 72px; }
   .title::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 460px; background: var(--highlight) url("assets/mgh-symbole-mono-marine.svg") center / 230px no-repeat; }
   .title .duo { display: flex; height: 210px; margin-left: -24px; }
+
+  /* Un halo derrière la slide, repris de Prompt to market : rouge pour ce qu'il faut éviter, vert pour ce qui est mieux. */
+  .halo.avoid { --halo: var(--alert); }
+  .halo.prefer { --halo: var(--new); }
+  .halo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--halo) 16%, transparent), color-mix(in srgb, var(--halo) 5%, transparent) 45%, transparent 75%); }
+  .halo .mirror { background: #fff; }
+  .halo .mirror b { left: 50%; top: -23px; translate: -50%; padding: 3px 14px; border: 2.5px solid #9aa3c4; border-radius: 18px; font-size: 18px; }
+  .halo .scene:has(.mirror) > svg { z-index: 1; }
 
   /* Slide avec un personnage à gauche et le texte à droite. */
   .slide.with-character.active { display: grid; grid-template-columns: 384px 1fr; gap: 56px; align-items: center; }
@@ -104,23 +114,29 @@
   .scene > :not(svg) { position: absolute; left: var(--x); top: var(--y); }
   .scene > img { height: var(--h); }
   .wire { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; marker-end: url(#arrow); }
+  .annotation { fill: none; stroke: var(--alert); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .annotation.good { stroke: var(--new); }
   .wire.alert { stroke: var(--alert); marker-end: url(#arrow-alert); }
 
   .bubble { width: var(--w); padding: 10px 14px; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; font-size: 17px; font-weight: 600; line-height: 1.3; rotate: var(--r, 0deg); box-shadow: 4px 4px 0 var(--highlight); }
   .bubble.alert { border-color: var(--alert); box-shadow: 4px 4px 0 color-mix(in srgb, var(--alert) 30%, transparent); }
-  /* Un message échangé, avec son numéro d'ordre. */
-  .message { display: flex; align-items: center; gap: 8px; width: max-content; max-width: var(--w, 250px); padding: 5px 12px 5px 6px; background: #fff; border: 2px solid var(--brand); border-radius: 14px; font-size: 16px; font-weight: 600; line-height: 1.25; rotate: var(--r, 0deg); }
-  .message > i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--highlight); font-size: 13px; font-style: normal; font-weight: 700; }
-  .message.alert { border-color: var(--alert); }
-  .message.alert > i { background: var(--alert); color: #fff; }
-  .message.plain { padding-left: 12px; }
-  .message code { font-family: var(--mono); font-size: 15px; font-weight: 600; }
+  /* Une réplique, écrite à la main et sans contour pour laisser la place au schéma. Le numéro donne l’ordre. */
+  .message { display: flex; align-items: center; gap: 10px; width: max-content; max-width: var(--w, 280px); padding: 2px 8px; background: #fff; border-radius: 14px; font-family: var(--hand); font-size: 26px; line-height: 1.1; color: var(--brand); rotate: var(--r, 0deg); }
+  .message > i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--highlight); font-family: var(--sans); font-size: 18px; font-style: normal; font-weight: 700; color: var(--ink); }
+  .message.alert { color: var(--alert); }
+  .message code { font-family: var(--mono); font-size: 16px; font-weight: 600; }
   /* Un acteur et ce qu'il dit de son rôle. */
   .actor { display: flex; align-items: center; gap: 8px; width: var(--w); }
   .actor img { flex: none; height: 142px; }
   .actor b { display: block; font-size: 19px; line-height: 1.2; }
   .actor span { font-size: 16px; line-height: 1.3; color: var(--muted); }
-  .stamp { padding: 4px 22px; border: 5px solid var(--alert); border-radius: 10px; background: #fff; color: var(--alert); font-size: 40px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; rotate: var(--r, -8deg); }
+  /* Une explication, puis le terme à retenir, tamponné dans sa phrase. */
+  .definition { width: 450px; font-size: 21px; line-height: 1.4; text-wrap: balance; color: var(--muted); }
+  .definition strong { color: var(--ink); font-weight: 600; }
+  .definition .subtitle { margin: 18px 0 0; color: var(--ink); }
+  .conclusion { width: 100%; text-align: center; font-size: 21px; line-height: 1.4; color: var(--muted); }
+  .conclusion .subtitle { margin-bottom: 4px; color: var(--ink); }
+  .stamp { display: inline-block; margin-left: 6px; padding: 2px 14px; border: 4px solid var(--alert); border-radius: 10px; color: var(--alert); font-size: 30px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; rotate: -4deg; }
 
   /* Un plan : murs épais, pièces teintées, ombre jaune décalée. Le même pour la maison, le magasin et le logiciel. */
   .plan { rotate: -.4deg; }
@@ -141,6 +157,12 @@
   .role-focus { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 440px; }
   .role-focus > img { height: 400px; }
   .role-focus .bubble { position: absolute; left: 0; top: 0; font-size: 20px; }
+
+  /* Les bénéfices, numérotés comme les slides qui les détaillent. */
+  .benefits { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 26px; margin-top: 12px; }
+  .benefits li { display: grid; grid-template-columns: 52px 1fr; column-gap: 20px; align-items: center; font-size: 21px; line-height: 1.35; color: var(--muted); }
+  .benefits i { display: grid; place-items: center; width: 52px; height: 52px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--highlight); font-size: 24px; font-style: normal; font-weight: 700; color: var(--ink); }
+  .benefits b { display: block; font-size: 27px; color: var(--ink); }
 
   /* On agrandit une pièce : avant, après. */
   .growth { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 34px; }
@@ -168,33 +190,21 @@
   .cost-chart .curve { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
   .cost-chart .curve-label { font-family: var(--hand); font-size: 30px; }
 
-  /* D'où viennent les mauvaises architectures : trois notes manuscrites. */
-  .postits { display: flex; flex-direction: column; gap: 20px; }
-  .postit { width: 540px; padding: 16px 24px; background: color-mix(in srgb, var(--highlight) 35%, #fff); border: 2.5px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--highlight); font-family: var(--hand); font-size: 32px; line-height: 1.15; }
-  .postit small { display: block; font-family: var(--sans); font-size: 18px; line-height: 1.35; color: var(--muted); }
-  .postit:nth-child(1) { rotate: -1deg; }
-  .postit:nth-child(2) { rotate: .8deg; translate: 60px 0; }
-  .postit:nth-child(3) { rotate: -.6deg; translate: 16px 0; }
+  /* D'où viennent les mauvaises architectures : trois causes, un filet jaune par cause. */
+  .causes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 28px; margin-top: 8px; }
+  .causes li { padding: 2px 0 2px 22px; border-left: 6px solid var(--highlight); font-size: 21px; line-height: 1.35; color: var(--muted); }
+  .causes b { display: block; font-size: 27px; color: var(--ink); }
 
-  /* Les équipes : une zone en pointillés par équipe, une machine par responsabilité. */
-  .teams { display: grid; grid-template-columns: repeat(12, 1fr) 170px; grid-template-rows: 208px 208px; gap: 16px; }
-  .team-zone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2.5px dashed #9aa3c4; border-radius: 18px; background: #fafbff; font-size: 16px; color: var(--muted); }
-  .team-zone b { font-size: 21px; color: var(--ink); }
-  .team-zone img { height: 116px; margin-top: 6px; }
-  .team-zone.half { grid-column: span 6; }
-  .team-zone.third { grid-column: span 4; }
-  .team-zone.cross { grid-area: 1 / 13 / span 2; justify-content: flex-start; padding-top: 24px; }
-  .team-zone.welcomed { border: 3px solid var(--new); background: color-mix(in srgb, var(--new) 8%, #fff); }
-  /* Loi de Conway : la même forme des deux côtés, les personnes puis leurs logiciels. */
+  /* Une zone en pointillés, et ceux qui s’y trouvent : une organisation, une équipe, un logiciel. */
   .mirror { width: 370px; height: 296px; border: 2.5px dashed #9aa3c4; border-radius: 18px; }
-  .mirror b { position: absolute; left: 20px; top: -15px; padding: 0 10px; background: #fff; font-size: 20px; }
-  .mirror-node { display: flex; flex-direction: column; align-items: center; translate: -50%; font-size: 17px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .mirror b { position: absolute; left: 20px; top: -15px; padding: 0 10px; background: #fff; font-size: 20px; white-space: nowrap; }
+  .mirror-node { display: flex; flex-direction: column; align-items: center; translate: -50%; font-size: 17px; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; }
   .mirror-node img { height: 96px; }
+  .brick { font-style: normal; font-weight: 400; color: var(--muted); }
+  .photo { border: 2.5px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--highlight); }
+  .photo-caption { font-size: 16px; line-height: 1.3; color: var(--muted); }
+  .photo-caption b { color: var(--ink); }
   .bubble small { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; color: var(--muted); }
-  .homeless { position: absolute; left: 398px; top: 232px; display: flex; flex-direction: column; align-items: center; }
-  .homeless img { height: 178px; }
-  .teams-wrap { position: relative; }
-  .teams-wrap .side-note { position: absolute; right: 0; top: -66px; }
 
   /* Les travaux : maison, usine et logiciel partagent la même grille et la même hauteur de ligne, pour se superposer d'une slide à l'autre. */
   .works { display: grid; grid-template-columns: 304px 424px 1fr; gap: 24px; }
@@ -216,14 +226,10 @@
   .consequences span:nth-child(odd) { rotate: -1.5deg; }
   .consequences span:nth-child(even) { rotate: 1.2deg; translate: 0 6px; }
 
-  /* À retenir. */
-  .takeaway { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
-  .same-logic { display: flex; align-items: center; gap: 10px; }
-  .same-logic img { height: 130px; }
-  .same-logic i { font-style: normal; font-size: 40px; font-weight: 700; color: var(--brand); }
-  .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .tiles li { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: var(--tint); border: 1.5px solid var(--line); border-radius: 16px; font-size: 20px; font-weight: 600; line-height: 1.3; }
-  .tiles img { width: 52px; height: 52px; }
+  /* Un iceberg : la partie visible, et tout ce qu'il y a dessous. */
+  .iceberg text { font-size: 20px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+  .iceberg text[fill] { fill: #fff; }
+  .iceberg p:not([class]) { font-size: 20px; line-height: 1.4; }
 
   /* Dernière slide : toute l'équipe dit bonjour. */
   #stage:has(.finale.active)::after { display: none; }
@@ -341,7 +347,7 @@
     <aside class="notes">
       <p>«&nbsp;Pourquoi ça prend autant de temps&nbsp;?&nbsp;» Quand un métier pose cette question à une équipe tech, la réponse tient souvent en un mot&nbsp;: <strong>l’architecture</strong>. Encore faut-il savoir ce qu’il recouvre.</p>
       <p>Pas besoin d’être technique pour suivre. On part d’une maison, on passe par un magasin, et on arrive au logiciel.</p>
-      <p>Ouvre le <strong>sommaire</strong> pour retrouver un sujet. Utilise les flèches ou balaie la slide pour avancer. En salle, choisis <strong>Présenter</strong> ou appuie sur <strong>P</strong>. Pour revenir à la lecture, touche la slide ou appuie de nouveau sur <strong>P</strong>.</p>
+      <p>Le <strong>sommaire</strong> permet de retrouver un sujet. Pour avancer, utilisez les flèches ou balayez la slide. En salle, choisissez <strong>Présenter</strong> ou appuyez sur <strong>P</strong>. Pour revenir à la lecture, touchez la slide ou appuyez de nouveau sur <strong>P</strong>.</p>
     </aside>
   </section>
 
@@ -349,8 +355,8 @@
   <section class="slide chapter" data-section="1" aria-label="Le principe">
     <img class="character" src="assets/characters/architect-hello.svg" alt="L’architecte, casque de chantier sur la tête et plan sous le bras, nous fait coucou.">
     <p class="chapter-eyebrow">Partie 1</p>
-    <p class="chapter-title">L’architecture, tu en vois <span class="chapter-accent">tous&nbsp;les&nbsp;jours</span>.</p>
-    <p class="chapter-lead">Chez toi, et au travail.</p>
+    <p class="chapter-title">L’architecture, on en voit <span class="chapter-accent">tous&nbsp;les&nbsp;jours</span>.</p>
+    <p class="chapter-lead">À la maison comme au travail.</p>
     <aside class="notes">
       <p>Avant de parler de logiciel, parlons de lieux que tout le monde connaît. <strong>Les principes sont les mêmes</strong>, et ils se voient mieux sur un plan.</p>
     </aside>
@@ -382,19 +388,19 @@
         <path class="opening" d="M424 14V172"/>
         <text x="97" y="90">Garage</text><text x="310" y="30">Salle à manger</text><text x="310" y="250">Salon</text><text x="492" y="96">Cuisine</text>
         <text x="738" y="34">Chambre 1</text><text x="924" y="34">Chambre 2</text><text x="976" y="272">Chambre 3</text><text x="760" y="300">Buanderie</text><text x="524" y="312" style="font-size:15px">WC</text><text x="534" y="384" style="font-size:16px">Salle de</text><text x="534" y="403" style="font-size:16px">bain</text>
-        <!-- On cuisine et on mange dans les chambres -->
+        <!-- On cuisine et on mange dans la chambre 3 -->
         <g class="step">
           <path class="detour" d="M520 122C430 150 430 210 500 210H860C890 210 900 236 900 296"/>
-          <g class="furniture" transform="translate(712 108)"><path d="M18 18L48 48" stroke-width="13" stroke="#1F2544"/><circle r="28" fill="#1F2544"/><path d="M-16 -4Q-14 -18 2 -16Q20 -14 16 2Q14 18 -2 16Q-20 12 -16 -4Z" fill="#fff"/><circle r="7" fill="#FFCB00"/></g>
           <g class="furniture" transform="translate(894 346)"><path d="M16 16L40 40" stroke-width="12" stroke="#1F2544"/><circle r="24" fill="#1F2544"/><path d="M-14 -4Q-12 -16 2 -14Q17 -12 14 2Q12 16 -2 14Q-17 10 -14 -4Z" fill="#fff"/><circle r="6" fill="#FFCB00"/></g>
           <g class="furniture" transform="translate(992 380)"><circle r="22" fill="#fff"/><circle r="13" fill="none"/><path d="M-32 -16V16M32 -16V16" stroke-width="4"/></g>
-          <text x="800" y="-36" style="font-family:var(--hand);font-size:32px;font-weight:400;fill:var(--alert)">Et si on cuisinait dans les chambres&nbsp;?</text>
+          <text style="font-family:var(--hand);font-size:28px;font-weight:400;fill:var(--alert)"><tspan x="850" y="-60">Ça vous viendrait à l’idée</tspan><tspan x="850" y="-25">de cuisiner dans la chambre&nbsp;?</tspan></text>
         </g>
       </svg>
+      <p class="side-note quiet" style="--x: 150px; --y: -56px">Celle de mon enfance <span style="font-size:.55em">❤️💛</span></p>
     </div>
     <aside class="notes">
-      <p>Voici une maison. Personne n’a besoin de t’expliquer le plan&nbsp;: la cuisine est à côté de la salle à manger, les chambres sont au calme, la voiture dort au garage.</p>
-      <p>Maintenant, installe une poêle dans la chambre 1. Dîne dans la chambre 3. Il manque du sel, et te voilà à traverser toute la maison. <strong>Ça marche, mais chaque repas coûte plus cher</strong>&nbsp;: plus de trajets, plus de temps, plus de choses renversées en route.</p>
+      <p>Voici une maison, celle de mon enfance. Le plan se comprend sans explication&nbsp;: la cuisine est à côté de la salle à manger, les chambres sont au calme, la voiture dort au garage.</p>
+      <p>Imaginons maintenant qu’on cuisine et qu’on dîne dans la chambre 3. Il manque du sel, et il faut traverser toute la maison. <strong>Ça marche, mais chaque repas coûte plus cher</strong>&nbsp;: plus de trajets, plus de temps, plus de choses renversées en route.</p>
       <p>L’architecture, c’est ça&nbsp;: <strong>décider ce qui va où</strong>, pour que les gestes du quotidien restent simples.</p>
     </aside>
   </section>
@@ -424,12 +430,29 @@
     <aside class="notes">
       <p>Voici une entreprise, un magasin. C’est encore un plan, avec des pièces. Mais cette fois, <strong>chaque pièce porte une responsabilité</strong>.</p>
       <p>À l’entrepôt, on rend le produit disponible. En surface de vente, on aide le client à trouver le bon. Dans les bureaux, on veille à ce que l’entreprise soit viable.</p>
-      <p>Tu n’as pas eu besoin de lire un organigramme&nbsp;: le lieu dit déjà <strong>qui fait quoi</strong>.</p>
+      <p>Pas besoin d’organigramme&nbsp;: le lieu dit déjà <strong>qui fait quoi</strong>.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="1" aria-label="Chacun sa responsabilité" data-topic="Séparer les responsabilités">
-    <h2>Chacun sa responsabilité</h2>
+  <section class="slide with-character" data-section="1" aria-label="Les bénéfices de l’architecture" data-topic="Les bénéfices de l’architecture">
+    <img class="character" src="assets/characters/architect-explain.svg" alt="L’architecte, la main ouverte, explique.">
+    <div class="stack">
+      <h2>Les bénéfices de l’architecture</h2>
+      <ol class="benefits">
+        <li><i>1</i><span><b>Séparer les responsabilités</b>Un périmètre clair pour chaque service</span></li>
+        <li><i>2</i><span><b>Réduire les flux de communication</b>Moins de temps perdu, moins d’erreurs</span></li>
+        <li><i>3</i><span><b>Passer à l’échelle</b>On renforce seulement la partie qui en a besoin</span></li>
+      </ol>
+    </div>
+    <aside class="notes">
+      <p>Dans la maison comme dans le magasin, quelqu’un a décidé ce qui allait où. Ce travail a un coût. <strong>Qu’est-ce qu’on y gagne&nbsp;?</strong></p>
+      <p>Trois choses&nbsp;: des responsabilités séparées, moins de flux de communication, et la possibilité de faire grandir une partie de l’organisation sans toucher au reste. Le magasin permet de les illustrer une par une.</p>
+      <p>Ces trois bénéfices sont aussi ceux qu’on attend de l’architecture d’un logiciel.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="1" aria-label="1. Séparer les responsabilités" data-topic="Séparer les responsabilités">
+    <h2>1. Séparer les responsabilités</h2>
     <div class="fix-layout">
       <div class="role-focus">
         <img src="assets/characters/seller.svg" alt="Une vendeuse, la main ouverte.">
@@ -441,17 +464,45 @@
           <li><img src="assets/characters/seller-blond.svg" alt=""><span><b>La vente</b>aide à trouver le bon produit</span></li>
           <li><img src="assets/characters/accountant.svg" alt=""><span><b>Les bureaux</b>veillent à la viabilité</span></li>
         </ul>
-        <p class="side-note">Moins d’allers-retours, moins d’erreurs</p>
+        <p class="side-note">Un périmètre clair pour chacun</p>
       </div>
     </div>
     <aside class="notes">
-      <p>Premier bénéfice de l’architecture&nbsp;: <strong>une responsabilité par service</strong>. Chacun connaît la sienne, et surtout chacun sait ce qui n’en fait pas partie. Le vendeur n’a pas à se soucier du stock&nbsp;: quelqu’un d’autre s’en charge.</p>
-      <p>Ça compte pour une autre raison. Chaque échange entre deux services prend du temps et peut mal se passer&nbsp;: un oubli, un malentendu, une attente. <strong>Une bonne organisation réduit le nombre d’échanges nécessaires</strong>.</p>
+      <p>Premier bénéfice&nbsp;: <strong>la séparation des responsabilités</strong>. L’entrepôt rend le produit disponible, la vente aide à trouver le bon produit, les bureaux veillent à la viabilité de l’entreprise.</p>
+      <p>Chaque service connaît sa responsabilité, et surtout ce qui n’en fait pas partie. Un vendeur n’a pas à se soucier du stock&nbsp;: c’est le rôle de l’entrepôt. Il peut se consacrer à ses clients.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="1" aria-label="On agrandit une pièce, pas toute la maison" data-topic="Grandir là où c’est utile">
-    <h2>On agrandit une pièce, pas toute la maison</h2>
+  <section class="slide" data-section="1" aria-label="2. Réduire les flux de communication" data-topic="Réduire les flux de communication">
+    <h2>2. Réduire les flux de communication</h2>
+    <div class="scene" style="height: 440px; margin-top: 4px">
+      <svg viewBox="0 0 1136 440" aria-hidden="true">
+        <g fill="none" stroke="#ff2d2d" stroke-width="4" stroke-linecap="round"><path d="M156 88H344"/><path d="M156 280H344"/><path d="M100 160V214"/><path d="M400 178V214"/><path d="M156 118L344 234"/><path d="M344 118L156 234"/></g>
+        <path class="wire" d="M518 192H612"/>
+        <g fill="none" stroke="#14246b" stroke-width="4" stroke-linecap="round"><path d="M792 88H980"/><path d="M1036 160V214"/><path d="M980 118L792 234"/></g>
+      </svg>
+      <div class="mirror" style="--x: 0; --y: 14px; width: 500px; height: 364px"><b>Responsabilités floues</b></div>
+      <div class="mirror" style="--x: 636px; --y: 14px; width: 500px; height: 364px"><b>Responsabilités bien définies</b></div>
+      <p class="mirror-node" style="--x: 100px; --y: 28px"><img src="assets/characters/customer.svg" alt="">Client</p>
+      <p class="mirror-node" style="--x: 400px; --y: 28px"><img src="assets/characters/seller.svg" alt="">Vente<span class="warn-text">+ un peu de stock</span></p>
+      <p class="mirror-node" style="--x: 100px; --y: 224px"><img src="assets/characters/accountant.svg" alt="">Bureaux<span class="warn-text">+ un peu de vente</span></p>
+      <p class="mirror-node" style="--x: 400px; --y: 224px"><img src="assets/characters/stockist.svg" alt="">Entrepôt<span class="warn-text">+ un peu de compta</span></p>
+      <p class="mirror-node" style="--x: 736px; --y: 28px"><img src="assets/characters/customer.svg" alt="">Client</p>
+      <p class="mirror-node" style="--x: 1036px; --y: 28px"><img src="assets/characters/seller.svg" alt="">Vente</p>
+      <p class="mirror-node" style="--x: 736px; --y: 224px"><img src="assets/characters/accountant.svg" alt="">Bureaux</p>
+      <p class="mirror-node" style="--x: 1036px; --y: 224px"><img src="assets/characters/stockist.svg" alt="">Entrepôt</p>
+      <p class="side-note warn" style="--x: 14px; --y: 390px; rotate: -1deg">Tout le monde doit se parler&nbsp;: 6 flux</p>
+      <p class="side-note" style="--x: 650px; --y: 390px; rotate: -1deg">Chacun sait à qui s’adresser&nbsp;: 3 flux</p>
+    </div>
+    <aside class="notes">
+      <p>Deuxième bénéfice&nbsp;: <strong>moins de flux de communication</strong>. Chaque flux prend du temps et ajoute un risque d’erreur&nbsp;: un oubli, un malentendu, une attente.</p>
+      <p>À gauche, les responsabilités sont floues. La vente gère un peu de stock, l’entrepôt un peu de comptabilité, les bureaux un peu de vente. Chaque sujet est partagé entre deux services, qui doivent se coordonner en permanence. Le client, lui, doit s’adresser à tout le monde. <strong>À quatre, cela fait déjà six flux</strong>.</p>
+      <p>À droite, les responsabilités sont bien définies. Le client s’adresse à la vente, qui sollicite l’entrepôt ou les bureaux si nécessaire. <strong>Trois flux suffisent pour le même résultat</strong>.</p>
+    </aside>
+  </section>
+
+  <section class="slide" data-section="1" aria-label="3. Passer à l’échelle, partie par partie" data-topic="Passer à l’échelle, partie par partie">
+    <h2>3. Passer à l’échelle, partie par partie</h2>
     <ul class="growth">
       <li>
         <span class="growth-art"><img class="garage" src="assets/decor/garage-one.svg" alt="Un garage pour une voiture"><i>→</i><span class="after"><img class="garage" src="assets/decor/garage-two.svg" alt="Un garage pour deux voitures"></span></span>
@@ -467,14 +518,14 @@
       </li>
     </ul>
     <aside class="notes">
-      <p>Deuxième bénéfice&nbsp;: <strong>on peut grandir par morceaux</strong>.</p>
-      <p>Si je dois garer deux voitures, j’agrandis le garage, je ne reconstruis pas la maison. Si les livraisons augmentent, je renforce l’entrepôt. Si les clients affluent, j’ajoute des vendeurs.</p>
+      <p>Troisième bénéfice&nbsp;: <strong>le passage à l’échelle</strong>. On renforce la partie qui en a besoin, sans toucher aux autres.</p>
+      <p>Pour garer deux voitures, on agrandit le garage, on ne reconstruit pas la maison. Si les livraisons augmentent, on renforce l’entrepôt. Si les clients affluent, on ajoute des vendeurs.</p>
       <p>C’est possible parce que les responsabilités sont séparées. Si tout le monde faisait un peu de tout, il faudrait <strong>tout agrandir à chaque fois</strong>.</p>
     </aside>
   </section>
 
-  <!-- 2. Le logiciel -->
-  <section class="slide chapter" data-section="2" aria-label="Le logiciel">
+  <!-- 2. De l’organisation au logiciel -->
+  <section class="slide chapter" data-section="2" aria-label="De l’organisation au logiciel">
     <img class="character" src="assets/characters/architect-explain.svg" alt="L’architecte, la main ouverte, explique.">
     <p class="chapter-eyebrow">Partie 2</p>
     <p class="chapter-title">Et dans un <span class="chapter-accent">logiciel</span>&nbsp;?</p>
@@ -493,22 +544,24 @@
           <ul class="checks"><li>fait par des humains</li><li>trop complexe pour eux</li></ul>
         </div>
         <div>
-          <p class="subtitle">Mais automatiser prend du temps</p>
-          <ul class="checks"><li>à développer</li><li>à exécuter</li></ul>
+          <p class="subtitle">Mais automatiser a un coût</p>
+          <ul class="checks"><li>le développement</li><li>la maintenance</li></ul>
         </div>
       </div>
-      <svg class="cost-chart" viewBox="0 0 600 400" role="img" aria-label="Schéma de principe : à la main, le coût augmente à chaque exécution. Automatisé, il monte au départ puis reste stable. Automatisé mais mal organisé, il coûte plus cher que la main.">
+      <svg class="cost-chart" viewBox="0 0 600 400" role="img" aria-label="Schéma de principe : à la main, le coût augmente à chaque exécution. Automatisé, il monte au départ puis augmente très peu. Automatisé mais mal organisé, il coûte plus cher que la main : un petit personnage tente de retenir la courbe, qui l’emporte.">
         <path class="axis" d="M50 360V14"/><path class="axis" d="M50 360H586"/>
-        <text class="axis-label" x="0" y="0" transform="translate(30 60) rotate(-90)" text-anchor="end">Coût</text><text class="axis-label" x="586" y="392" text-anchor="end">Nombre de fois</text>
-        <path class="curve" d="M50 360L520 122" stroke="#4a4f66" stroke-dasharray="2 15"/><text class="curve-label" x="452" y="118" fill="#4a4f66">à la main</text>
-        <path class="curve" d="M50 360L104 262H520" stroke="#1f9d6e"/><text class="curve-label" x="392" y="300" fill="#1f9d6e">automatisé</text>
+        <text class="axis-label" x="0" y="0" transform="translate(30 60) rotate(-90)" text-anchor="end">Coût</text><text class="axis-label" x="586" y="392" text-anchor="end">Nombre de fois que j’accomplis la tâche</text>
+        <path class="curve" d="M50 360L520 122" stroke="#4a4f66" stroke-dasharray="2 15"/><text class="curve-label" x="440" y="196" fill="#4a4f66">à la main</text>
+        <path class="curve" d="M50 360L104 262L520 232" stroke="#1f9d6e"/><text class="curve-label" x="392" y="300" fill="#1f9d6e">automatisé</text>
         <path class="curve" d="M50 360L110 206L330 116L460 28" stroke="#ff2d2d"/><text class="curve-label" x="128" y="112" fill="#ff2d2d" transform="rotate(-18 128 112)">automatisé, mal organisé</text>
+        <!-- Il essaie de retenir la courbe, qui l’emporte -->
+        <image href="assets/characters/maintainer-hanging.svg" x="368" y="43" width="96" height="120" transform="rotate(-16 420 55)"/><text class="curve-label" x="482" y="76" fill="#4a4f66" style="font-size:16px" transform="rotate(-4 482 76)">Jean Peuplu</text>
       </svg>
     </div>
     <aside class="notes">
       <p>Un logiciel sert à <strong>automatiser</strong>. Il remplace des tâches que des humains faisaient, et il en rend possibles d’autres, trop complexes pour être faites à la main.</p>
-      <p>Mais automatiser prend du temps, au développement comme à l’exécution. La courbe est un schéma de principe, sans chiffres réels. À la main, chaque exécution coûte la même chose, et ça s’additionne. Automatisé, on paie au départ, puis presque plus rien.</p>
-      <p>À une condition&nbsp;: que ce soit bien fait. <strong>Mal organisé, un logiciel peut coûter plus cher que le travail manuel</strong>. C’est là que l’architecture entre en jeu.</p>
+      <p>Mais automatiser a un coût&nbsp;: il faut développer le logiciel, puis le maintenir. La courbe est un schéma de principe, sans chiffres réels. À la main, chaque exécution coûte la même chose, et ça s’additionne. Automatisé, on paie surtout au départ, puis beaucoup moins.</p>
+      <p>À une condition&nbsp;: que ce soit bien fait. Mal organisé, il devient lourd à maintenir et <strong>peut coûter plus cher que le travail manuel</strong>. C’est là que l’architecture entre en jeu.</p>
     </aside>
   </section>
 
@@ -519,19 +572,19 @@
       <img style="--x: 0; --y: 180px; --h: 180px" src="assets/characters/customer.svg" alt="Le client, en tenue de sport.">
       <div class="actor" style="--x: 196px; --y: 0; --w: 330px"><img src="assets/characters/offers.svg" alt=""><p><b>Jean Loue</b><span>«&nbsp;Je référence tout ce qu’on loue&nbsp;»</span></p></div>
       <div class="actor" style="--x: 780px; --y: 0; --w: 356px"><img src="assets/characters/notifications.svg" alt=""><p><b>Jean Voie</b><span>«&nbsp;Je préviens le client, pour tout type de message&nbsp;»</span></p></div>
-      <div class="actor" style="--x: 420px; --y: 298px; --w: 330px"><img src="assets/characters/contracts.svg" alt=""><p><b>Jean Registre</b><span>«&nbsp;Je tiens le compte des contrats&nbsp;: quand et combien payer&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 420px; --y: 298px; --w: 330px"><img src="assets/characters/contracts.svg" alt=""><p><b>Jean Registre</b><span>«&nbsp;Je tiens le compte des souscriptions&nbsp;: quand et combien payer&nbsp;»</span></p></div>
       <div class="actor" style="--x: 864px; --y: 330px; --w: 272px"><img src="assets/characters/payment.svg" alt=""><p><b>Jean Caisse</b><span>«&nbsp;J’encaisse, c’est tout&nbsp;»</span></p></div>
       <p class="message" style="--x: 0; --y: 84px; --r: -2deg"><i>1</i>Que louez-vous&nbsp;?</p>
-      <p class="message" style="--x: 188px; --y: 180px; --r: 1.5deg"><i>2</i>Ce vélo, ou celui-là</p>
+      <p class="message" style="--x: 160px; --y: 168px; --r: 1.5deg"><i>2</i>Ce vélo, ou celui-là</p>
       <p class="message" style="--x: 168px; --y: 392px; --r: -1deg"><i>3</i>Je prends ce vélo&nbsp;!</p>
-      <p class="message" style="--x: 716px; --y: 424px; --r: 1deg"><i>4</i>Encaisse 10&nbsp;€</p>
-      <p class="message" style="--x: 606px; --y: 176px; --w: 280px; --r: 1deg"><i>5</i>Écris-lui que son contrat est enregistré</p>
-      <p class="message" style="--x: 520px; --y: 32px; --w: 230px; --r: -1.5deg"><i>6</i>Cher client, c’est noté&nbsp;!</p>
+      <p class="message" style="--x: 688px; --y: 424px; --r: 1deg"><i>4</i>Encaisse 10&nbsp;€</p>
+      <p class="message" style="--x: 606px; --y: 176px; --w: 330px; --r: 1deg"><i>5</i>Écris-lui que sa souscription est enregistrée</p>
+      <p class="message" style="--x: 506px; --y: 30px; --w: 300px; --r: -1.5deg"><i>6</i>Cher client, c’est noté&nbsp;!</p>
     </div>
     <aside class="notes">
       <p>Prenons une société qui loue des vélos, et imaginons qu’elle n’a <strong>aucun logiciel</strong>. Tout est fait par des personnes. C’est une version simplifiée.</p>
       <p>Le client demande à <strong>Jean Loue</strong> ce qu’on peut louer. Il choisit un vélo et va voir <strong>Jean Registre</strong>, qui enregistre la location. Jean Registre demande à <strong>Jean Caisse</strong> d’encaisser, puis à <strong>Jean Voie</strong> d’écrire au client. Quatre Jean, quatre verbes&nbsp;: chacun porte son travail dans son nom.</p>
-      <p>Remarque que Jean Caisse ne sait pas ce qu’est un vélo, et qu’il n’en a pas besoin. On lui donne un montant et un compte, il encaisse. <strong>Chacun sa responsabilité</strong>, comme dans le magasin.</p>
+      <p>Jean Caisse ne sait pas ce qu’est un vélo, et il n’en a pas besoin. On lui donne un montant et un compte, il encaisse. <strong>Chacun sa responsabilité</strong>, comme dans le magasin.</p>
     </aside>
   </section>
 
@@ -540,21 +593,21 @@
     <div class="scene" style="height: 470px; margin-top: -6px">
       <svg viewBox="0 0 1136 470" aria-hidden="true"><use href="#rental-wires"/></svg>
       <img style="--x: -8px; --y: 180px; --h: 180px" src="assets/characters/customer-phone.svg" alt="Le client, un téléphone à la main.">
-      <div class="actor" style="--x: 196px; --y: 0; --w: 330px"><img src="assets/machines/offers.svg" alt=""><p><b>Offres</b><span>«&nbsp;Je référence tout ce qu’on loue&nbsp;»</span></p></div>
-      <div class="actor" style="--x: 780px; --y: 0; --w: 356px"><img src="assets/machines/notifications.svg" alt=""><p><b>Notifications</b><span>«&nbsp;Je préviens le client, pour tout type de message&nbsp;»</span></p></div>
-      <div class="actor" style="--x: 420px; --y: 298px; --w: 330px"><img src="assets/machines/contracts.svg" alt=""><p><b>Contrats</b><span>«&nbsp;Je tiens le compte des contrats&nbsp;: quand et combien payer&nbsp;»</span></p></div>
-      <div class="actor" style="--x: 864px; --y: 330px; --w: 272px"><img src="assets/machines/payment.svg" alt=""><p><b>Paiement</b><span>«&nbsp;J’encaisse, c’est tout&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 196px; --y: 0; --w: 330px"><img src="assets/machines/offers.svg" alt=""><p><b><i class="brick">Brique</i> offre</b><span>«&nbsp;Je référence tout ce qu’on loue&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 780px; --y: 0; --w: 356px"><img src="assets/machines/notifications.svg" alt=""><p><b><i class="brick">Brique</i> notification</b><span>«&nbsp;Je préviens le client, pour tout type de message&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 420px; --y: 298px; --w: 330px"><img src="assets/machines/contracts.svg" alt=""><p><b><i class="brick">Brique</i> souscription</b><span>«&nbsp;Je tiens le compte des souscriptions&nbsp;: quand et combien payer&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 864px; --y: 330px; --w: 272px"><img src="assets/machines/payment.svg" alt=""><p><b><i class="brick">Brique</i> paiement</b><span>«&nbsp;J’encaisse, c’est tout&nbsp;»</span></p></div>
       <p class="message" style="--x: 0; --y: 84px; --r: -2deg"><i>1</i>Liste les offres</p>
-      <p class="message" style="--x: 180px; --y: 180px; --w: 300px; --r: 1.5deg"><i>2</i><code>["vélo", "set de golf"]</code></p>
-      <p class="message" style="--x: 168px; --y: 392px; --r: -1deg"><i>3</i>Crée un contrat</p>
-      <p class="message" style="--x: 716px; --y: 424px; --r: 1deg"><i>4</i>Encaisse 10&nbsp;€</p>
+      <p class="message" style="--x: 144px; --y: 166px; --w: 300px; --r: 1.5deg"><i>2</i><code>["vélo", "set de golf"]</code></p>
+      <p class="message" style="--x: 136px; --y: 392px; --r: -1deg"><i>3</i>Crée une souscription</p>
+      <p class="message" style="--x: 688px; --y: 424px; --r: 1deg"><i>4</i>Encaisse 10&nbsp;€</p>
       <p class="message" style="--x: 606px; --y: 176px; --w: 280px; --r: 1deg"><i>5</i>Envoie-lui un e-mail de confirmation</p>
-      <p class="message" style="--x: 520px; --y: 32px; --w: 230px; --r: -1.5deg"><i>6</i>Cher client, c’est noté&nbsp;!</p>
+      <p class="message" style="--x: 506px; --y: 30px; --w: 300px; --r: -1.5deg"><i>6</i>Cher client, c’est noté&nbsp;!</p>
     </div>
     <aside class="notes">
-      <p>Voici la même société, avec des logiciels. Regarde bien&nbsp;: <strong>le schéma n’a pas bougé</strong>. Mêmes rôles, mêmes échanges, dans le même ordre. On a seulement remplacé les personnes.</p>
-      <p>Jean Loue est devenu le composant «&nbsp;Offres&nbsp;», Jean Registre le composant «&nbsp;Contrats&nbsp;», et ainsi de suite. Le client passe par son téléphone, ou par le vendeur et son ordinateur en magasin.</p>
-      <p>Retiens cette idée&nbsp;: <strong>un système d’information est une organisation</strong>. Si tu sais juger une organisation, tu sais déjà poser de bonnes questions sur une architecture.</p>
+      <p>Voici la même société, avec des logiciels. <strong>Le schéma n’a pas bougé</strong>. Mêmes rôles, mêmes échanges, dans le même ordre. On a seulement remplacé les personnes.</p>
+      <p>Jean Loue est devenu la <strong>brique</strong> offre, Jean Registre la brique souscription, et ainsi de suite. Une brique, c’est un logiciel qui porte une responsabilité. Le client passe par son téléphone, ou par le vendeur et son ordinateur en magasin.</p>
+      <p>L’idée à retenir&nbsp;: <strong>un système d’information est une organisation</strong>. Savoir évaluer une organisation, c’est déjà savoir poser de bonnes questions sur une architecture.</p>
     </aside>
   </section>
 
@@ -569,28 +622,28 @@
       <img style="--x: 10px; --y: 10px; --h: 190px" src="assets/characters/customer.svg" alt="Le client.">
       <img style="--x: 868px; --y: 10px; --h: 190px" src="assets/characters/contracts.svg" alt="Jean Registre.">
       <p style="--x: 1012px; --y: 84px; font-size: 20px; font-weight: 700; line-height: 1.2">Jean<br>Registre</p>
-      <p class="message plain" style="--x: 350px; --y: 58px">Je prends ce vélo</p>
-      <p class="message plain" style="--x: 580px; --y: 112px">C’est noté</p>
+      <p class="message" style="--x: 350px; --y: 58px">Je prends ce vélo</p>
+      <p class="message" style="--x: 580px; --y: 112px">C’est noté</p>
       <p class="side-note" style="--x: 420px; --y: 160px; rotate: -1deg">Protocole&nbsp;: la voix</p>
       <img style="--x: 44px; --y: 236px; --h: 170px" src="assets/decor/phone.svg" alt="L’application, sur un téléphone.">
-      <img style="--x: 862px; --y: 240px; --h: 160px" src="assets/machines/contracts.svg" alt="Le composant Contrats.">
-      <p style="--x: 1034px; --y: 304px; font-size: 20px; font-weight: 700">Contrats</p>
-      <p class="message plain" style="--x: 206px; --y: 272px; --w: 600px"><code>POST /contrats { "offre": "123", "client": "456" }</code></p>
-      <p class="message plain" style="--x: 580px; --y: 326px"><code>200 OK</code></p>
+      <img style="--x: 858px; --y: 252px; --h: 132px" src="assets/machines/contracts.svg" alt="La brique souscription.">
+      <p style="--x: 1006px; --y: 294px; font-size: 20px; font-weight: 700; line-height: 1.2"><i class="brick">Brique</i><br>souscription</p>
+      <p class="message" style="--x: 206px; --y: 281px; --w: 600px"><code>POST /souscriptions { "offre": "123", "client": "456" }</code></p>
+      <p class="message" style="--x: 580px; --y: 333px"><code>200 OK</code></p>
       <p class="side-note" style="--x: 420px; --y: 372px; rotate: -1deg">Protocole&nbsp;: HTTPS</p>
-      <p class="bubble" style="--x: 738px; --y: 404px; --w: 390px; --r: 1deg">Contrats expose une <span class="good-text">API</span>&nbsp;: son guichet</p>
+      <p class="bubble" style="--x: 640px; --y: 404px; --w: 488px; --r: 1deg">La brique souscription expose une <span class="good-text">API</span>&nbsp;: son guichet</p>
     </div>
     <aside class="notes">
       <p>Deux personnes se parlent à voix haute. Le client dit «&nbsp;je prends ce vélo&nbsp;», Jean Registre répond «&nbsp;c’est noté&nbsp;». Elles partagent un protocole&nbsp;: la voix, et une langue commune.</p>
-      <p>Deux machines font pareil, par le réseau. L’application envoie un message qui dit, mot pour mot, «&nbsp;crée un contrat pour l’offre 123 et le client 456&nbsp;». Le composant répond <code>200 OK</code>, ce qui veut dire «&nbsp;c’est noté&nbsp;».</p>
-      <p>L’endroit où il reçoit ces demandes s’appelle une <strong>API</strong>, pour <em>Application Programming Interface</em>. Vois-la comme un guichet&nbsp;: on y affiche <strong>ce qu’on peut demander, et sous quelle forme</strong>. Ce qui se passe derrière ne regarde pas le visiteur.</p>
+      <p>Deux machines font pareil, par le réseau. L’application envoie un message qui dit, mot pour mot, «&nbsp;crée une souscription pour l’offre 123 et le client 456&nbsp;». La brique souscription répond <code>200 OK</code>, ce qui veut dire «&nbsp;c’est noté&nbsp;».</p>
+      <p>L’endroit où il reçoit ces demandes s’appelle une <strong>API</strong>, pour <em>Application Programming Interface</em>. C’est l’équivalent d’un guichet&nbsp;: on y affiche <strong>ce qu’on peut demander, et sous quelle forme</strong>. Ce qui se passe derrière ne regarde pas le visiteur.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="2" aria-label="L’architecture est à tous les étages" data-topic="L’intérieur d’un composant">
-    <h2>À l’intérieur de «&nbsp;Contrats&nbsp;»&nbsp;: encore un plan</h2>
+  <section class="slide" data-section="2" aria-label="L’architecture est à tous les étages" data-topic="L’intérieur d’une brique">
+    <h2>À l’intérieur de la brique souscription&nbsp;: encore un plan</h2>
     <div class="scene plan" style="height: 424px; margin-top: 4px">
-      <svg viewBox="0 0 1136 424" role="img" aria-label="Le composant Contrats vu comme un plan de trois pièces : l’API, le domaine, les repositories.">
+      <svg viewBox="0 0 1136 424" role="img" aria-label="La brique souscription vue comme un plan de trois pièces : l’API, le domaine, les repositories.">
         <rect class="plan-shadow" x="209" y="9" width="730" height="410" rx="4"/>
         <path d="M200 0H410V410H200Z" fill="#DDF3FC"/><path d="M410 0H700V410H410Z" fill="#FFF6D6"/><path d="M700 0H930V410H700Z" fill="#EAE6FB"/>
         <path class="wall" d="M200 106V0H930V160M930 250V410H200V350M200 270V186M410 0V270M410 350V410M700 0V270M700 350V410"/>
@@ -611,17 +664,17 @@
       <img style="--x: 486px; --y: 226px; --h: 150px" src="assets/characters/contracts.svg" alt="Jean Registre, au milieu de la pièce du domaine.">
       <img style="--x: 992px; --y: 92px; --h: 84px" src="assets/machines/payment.svg" alt="Paiement">
       <img style="--x: 1046px; --y: 164px; --h: 84px" src="assets/machines/notifications.svg" alt="Notifications">
-      <p style="--x: 990px; --y: 258px; width: 150px; font-size: 17px; font-weight: 600; line-height: 1.3">Paiement, Notifications, bases de données…</p>
+      <p style="--x: 990px; --y: 258px; width: 150px; font-size: 17px; font-weight: 600; line-height: 1.3">Paiement, notification, bases de données…</p>
     </div>
     <aside class="notes">
-      <p>Zoomons dans le composant «&nbsp;Contrats&nbsp;». Surprise&nbsp;: <strong>c’est encore un plan</strong>, avec des pièces et des responsabilités. L’architecture existe à tous les niveaux.</p>
+      <p>Zoomons dans la brique souscription&nbsp;: <strong>c’est encore un plan</strong>, avec des pièces et des responsabilités. L’architecture existe à tous les niveaux.</p>
       <p>À l’entrée, les <strong>contrôleurs d’API</strong> reçoivent les demandes, comme un accueil. Au centre, le <strong>domaine</strong> décide selon les règles de l’entreprise&nbsp;: c’est la pièce qui a le plus de valeur. À la sortie, les <strong>repositories</strong> parlent aux autres&nbsp;: les bases de données, le paiement, les notifications.</p>
       <p>Si on change de prestataire de paiement, on touche à la pièce de droite. <strong>Les règles métier, elles, ne bougent pas</strong>.</p>
     </aside>
   </section>
 
-  <!-- 3. Le couplage -->
-  <section class="slide chapter" data-section="3" aria-label="Le couplage">
+  <!-- 3. Les écueils -->
+  <section class="slide chapter" data-section="3" aria-label="Les écueils">
     <img class="character" src="assets/characters/architect-worried.svg" alt="L’architecte, l’air inquiet, une goutte de sueur sur la tempe.">
     <p class="chapter-eyebrow">Partie 3</p>
     <p class="chapter-title">Et quand c’est <span class="chapter-accent">mal organisé</span>&nbsp;?</p>
@@ -631,57 +684,58 @@
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Le couplage, en un exemple" data-topic="Reconnaître un couplage">
-    <h2>Paiement en sait trop</h2>
+  <section class="slide halo avoid" data-section="3" aria-label="Le couplage, en un exemple" data-topic="Reconnaître un couplage">
+    <h2>Mauvaise architecture&nbsp;: un exemple de conséquence</h2>
     <div class="scene" style="height: 460px">
       <svg viewBox="0 0 1136 460" aria-hidden="true">
         <path class="wire" d="M330 66H764"/><path class="wire" d="M768 118H334"/>
+        <path class="wire" d="M806 318V186"/><path class="wire alert" d="M862 186V314"/>
       </svg>
-      <div class="actor" style="--x: 0; --y: 20px; --w: 330px"><img src="assets/machines/contracts.svg" alt=""><p><b>Contrats</b><span>«&nbsp;Je tiens le compte des contrats&nbsp;»</span></p></div>
-      <div class="actor" style="--x: 764px; --y: 20px; --w: 372px"><img src="assets/machines/payment-refusing.svg" alt=""><p><b>Paiement</b><span>«&nbsp;J’encaisse… <strong class="warn-text">pour les contrats</strong>&nbsp;»</span></p></div>
-      <p class="message plain" style="--x: 366px; --y: 0; --w: 380px; color: var(--muted); border-color: var(--line); --r: -1.5deg"><s>Encaisse 10&nbsp;€ sur ce compte</s></p>
-      <p class="message plain" style="--x: 392px; --y: 47px; --w: 380px"><span>Encaisse 10&nbsp;€ pour ce <span class="warn-text">contrat</span></span></p>
-      <p class="message plain" style="--x: 520px; --y: 100px">C’est fait</p>
-      <div class="step" style="--x: 0; --y: 0">
-        <div class="scene" style="height: 460px">
-          <svg viewBox="0 0 1136 460" aria-hidden="true"><path class="wire" d="M806 318V186"/><path class="wire alert" d="M862 186V314"/></svg>
-          <div class="actor" style="--x: 764px; --y: 318px; --w: 372px"><img src="assets/machines/sales.svg" alt=""><p><b>Vente</b><span>«&nbsp;Je vends des produits, j’ai besoin d’encaisser&nbsp;»</span></p></div>
-          <p class="message plain" style="--x: 520px; --y: 226px; --w: 270px; --r: -1deg">Encaisse 10&nbsp;€ sur ce compte&nbsp;? Je viens de vendre un vélo</p>
-          <p class="message plain alert" style="--x: 884px; --y: 196px; --w: 252px; --r: 1deg">Un contrat&nbsp;? Non&nbsp;?<br>Je ne peux rien pour toi</p>
-          <p class="stamp" style="--x: 90px; --y: 262px">Couplage</p>
-          <p class="side-note warn" style="--x: 70px; --y: 362px">Impossible d’utiliser l’un sans l’autre</p>
-        </div>
+      <div class="actor" style="--x: 0; --y: 20px; --w: 330px"><img src="assets/machines/contracts.svg" alt=""><p><b><i class="brick">Brique</i> souscription</b><span>«&nbsp;Je tiens le compte des souscriptions&nbsp;»</span></p></div>
+      <div class="actor" style="--x: 764px; --y: 20px; --w: 372px"><img src="assets/machines/payment-refusing.svg" alt=""><p><b><i class="brick">Brique</i> paiement</b><span>«&nbsp;J’encaisse… <strong class="warn-text">pour les souscriptions</strong>&nbsp;»</span></p></div>
+      <p class="message" style="--x: 366px; --y: 0; --w: 380px; color: var(--muted); --r: -1.5deg"><s>Encaisse 10&nbsp;€ sur ce compte</s></p>
+      <p class="message" style="--x: 352px; --y: 47px; --w: 380px"><span>Encaisse 10&nbsp;€ <span class="warn-text">pour cette souscription</span></span></p>
+      <p class="message" style="--x: 520px; --y: 100px">C’est fait</p>
+      <div class="actor" style="--x: 764px; --y: 318px; --w: 372px"><img src="assets/machines/sales.svg" alt=""><p><b><i class="brick">Brique</i> vente</b><span>«&nbsp;Je vends des produits, j’ai besoin d’encaisser&nbsp;»</span></p></div>
+      <p class="message" style="--x: 490px; --y: 226px; --w: 310px; --r: -1deg">Encaisse 10&nbsp;€ sur ce compte&nbsp;?<br>Je viens de vendre un vélo</p>
+      <p class="message alert" style="--x: 884px; --y: 196px; --w: 252px; --r: 1deg">Pas de location&nbsp;?<br>Je ne peux rien pour toi</p>
+      <div class="definition step" style="--x: 0; --y: 232px">
+        <p>Ici, le paiement est <strong>sur-spécialisé</strong>&nbsp;: il ne prend en charge que les paiements de location, pas ceux de la vente</p>
+        <p class="subtitle">On parle de <span class="stamp">couplage</span></p>
       </div>
     </div>
     <aside class="notes">
-      <p>Au départ, Contrats disait à Paiement&nbsp;: «&nbsp;encaisse 10&nbsp;€ sur ce compte&nbsp;». Un jour, quelqu’un trouve plus pratique de lui dire&nbsp;: «&nbsp;encaisse 10&nbsp;€ pour ce contrat&nbsp;». Paiement apprend donc à lire les contrats. Ça marche très bien.</p>
-      <p>Plus tard, l’entreprise veut aussi <strong>vendre</strong> des vélos. L’équipe Vente demande à Paiement d’encaisser. Réponse&nbsp;: «&nbsp;tu as un contrat&nbsp;?&nbsp;». Non, c’est une vente. Paiement ne sait rien en faire.</p>
-      <p>C’est ce qu’on appelle un <strong>couplage</strong>&nbsp;: un composant dépend de détails qui ne relèvent pas de sa responsabilité. Rappelle-toi Jean Caisse. Il encaissait sans savoir ce qu’est un vélo, et c’était sa force.</p>
+      <p>Au départ, la brique souscription disait à la brique paiement&nbsp;: «&nbsp;encaisse 10&nbsp;€ sur ce compte&nbsp;». Un jour, quelqu’un trouve plus pratique de lui dire&nbsp;: «&nbsp;encaisse 10&nbsp;€ pour cette souscription&nbsp;». La brique paiement apprend donc à lire les souscriptions. Ça marche très bien.</p>
+      <p>Plus tard, l’entreprise veut aussi <strong>vendre</strong> des vélos. L’équipe Vente demande à la brique paiement d’encaisser. Réponse&nbsp;: «&nbsp;pour quelle souscription&nbsp;?&nbsp;». Il n’y en a pas, c’est une vente. La brique paiement ne sait rien en faire.</p>
+      <p>C’est ce qu’on appelle un <strong>couplage</strong>&nbsp;: une brique dépend de détails qui ne relèvent pas de sa responsabilité. Jean Caisse, lui, encaissait sans savoir ce qu’est un vélo, et c’était sa force.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="On contourne, et ça s’accumule" data-topic="Le coût d’un contournement">
-    <h2>Alors on ajoute un intermédiaire…</h2>
+  <section class="slide halo avoid" data-section="3" aria-label="On contourne, et ça s’accumule" data-topic="Le coût d’un contournement">
+    <h2>On peut ajouter un intermédiaire…</h2>
     <div class="scene" style="height: 330px">
       <svg viewBox="0 0 1136 330" aria-hidden="true">
-        <path class="wire" d="M176 96H470"/><path class="wire" d="M474 146H180"/><path class="wire alert" d="M474 206H180"/>
-        <path class="wire" d="M662 96H948"/><path class="wire" d="M952 146H666"/><path class="wire alert" d="M952 206H666"/>
+        <path class="wire" d="M176 96H470"/><path class="wire" d="M474 146H180"/>
+        <path class="wire" d="M662 96H948"/><path class="wire" d="M952 146H666"/>
+        <!-- Au stylo rouge, par-dessus le schéma : une croix là où l’échange peut casser -->
+        <g id="break-mark" class="annotation"><path d="M417 135Q426 144 437 158M438 134Q428 145 416 157" stroke-width="5"/><path d="M412 240Q440 224 430 176M420 187L429 174L442 184"/></g>
+        <use href="#break-mark" x="484"/>
       </svg>
-      <div class="component" style="--x: 0; --y: 40px; --w: 170px; --h: 220px"><img style="height: 150px" src="assets/machines/contracts.svg" alt="">Contrats</div>
-      <div class="component" style="--x: 478px; --y: 40px; --w: 180px; --h: 250px"><img style="height: 150px" src="assets/machines/adapter.svg" alt="">Adaptateur<small>«&nbsp;Je traduis pour Paiement&nbsp;»</small></div>
-      <div class="component" style="--x: 962px; --y: 40px; --w: 174px; --h: 220px"><img style="height: 150px" src="assets/machines/payment.svg" alt="">Paiement</div>
-      <p class="message plain" style="--x: 236px; --y: 50px; --r: -1deg">Encaisse 10&nbsp;€<br>pour ce contrat</p>
-      <p class="message plain" style="--x: 276px; --y: 129px">C’est fait</p>
-      <p class="message plain alert" style="--x: 252px; --y: 189px; --r: 1deg">Et si ça casse ici&nbsp;?</p>
-      <p class="message plain" style="--x: 722px; --y: 50px; --r: 1deg">Encaisse 10&nbsp;€<br>sur ce compte</p>
-      <p class="message plain" style="--x: 762px; --y: 129px">C’est fait</p>
-      <p class="message plain alert" style="--x: 744px; --y: 189px; --r: -1deg">Ou là&nbsp;?</p>
+      <div class="component" style="--x: 0; --y: 40px; --w: 170px; --h: 220px"><img style="height: 150px" src="assets/machines/contracts.svg" alt=""><span><i class="brick">Brique</i> souscription</span></div>
+      <div class="component" style="--x: 478px; --y: 40px; --w: 180px; --h: 250px"><img style="height: 150px" src="assets/machines/adapter.svg" alt=""><span><i class="brick">Brique</i> adaptateur</span><small>«&nbsp;Je traduis pour le paiement&nbsp;»</small></div>
+      <div class="component" style="--x: 962px; --y: 40px; --w: 174px; --h: 220px"><img style="height: 150px" src="assets/machines/payment.svg" alt=""><span><i class="brick">Brique</i> paiement</span></div>
+      <p class="message" style="--x: 204px; --y: 50px; --r: -1deg">Encaisse 10&nbsp;€<br>pour cette souscription</p>
+      <p class="message" style="--x: 276px; --y: 129px">C’est fait</p>
+      <p class="side-note warn" style="--x: 214px; --y: 226px">Et si ça casse ici&nbsp;?</p>
+      <p class="message" style="--x: 722px; --y: 50px; --r: 1deg">Encaisse 10&nbsp;€<br>sur ce compte</p>
+      <p class="message" style="--x: 762px; --y: 129px">C’est fait</p>
+      <p class="side-note warn" style="--x: 808px; --y: 226px">Ou là&nbsp;?</p>
     </div>
     <div class="consequences"><span>+ de développement</span><span>+ de maintenance</span><span>+ d’erreurs à gérer</span></div>
     <aside class="notes">
-      <p>Pour s’en sortir, on ajoute souvent un intermédiaire, un adaptateur. Il comprend les contrats et parle à Paiement avec des mots simples&nbsp;: un montant, un compte. Paiement redevient utilisable par tous.</p>
-      <p>Ça résout le problème, mais <strong>ça a un prix</strong>. Il faut développer ce composant et le maintenir. Et il faut prévoir ce qui se passe quand un échange échoue&nbsp;: si le paiement est passé mais que la réponse s’est perdue, qui prévient Contrats&nbsp;?</p>
-      <p>Un adaptateur est parfois la bonne réponse. Mais <strong>chaque composant de plus se paie dans la durée</strong>.</p>
+      <p>Pour s’en sortir, on ajoute souvent un intermédiaire, un adaptateur. Il comprend les souscriptions et parle à la brique paiement avec des mots simples&nbsp;: un montant, un compte. Elle redevient utilisable par tous.</p>
+      <p>Ça résout le problème, mais <strong>ça a un prix</strong>. Il faut développer cette brique et la maintenir. Et il faut prévoir ce qui se passe quand un échange échoue&nbsp;: si le paiement est passé mais que la réponse s’est perdue, qui prévient la brique souscription&nbsp;?</p>
+      <p>Un adaptateur est parfois la bonne réponse. Mais <strong>chaque brique de plus se paie dans la durée</strong>.</p>
     </aside>
   </section>
 
@@ -689,11 +743,11 @@
     <img class="character" src="assets/characters/architect-pensive.svg" alt="L’architecte, la main sous le menton, réfléchit.">
     <div class="stack">
       <h2>D’où viennent les mauvaises architectures&nbsp;?</h2>
-      <div class="postits">
-        <p class="postit">De mauvais architectes&nbsp;?<small>Ça arrive.</small></p>
-        <p class="postit">Pas d’architecte du tout<small>Plus fréquent. L’organisation ne l’a pas prévu.</small></p>
-        <p class="postit">Des objectifs long terme flous<small>On a tranché avant qu’il puisse faire quoi que ce soit.</small></p>
-      </div>
+      <ul class="causes">
+        <li><b>De mauvais architectes&nbsp;?</b>Ça arrive.</li>
+        <li><b>Pas d’architecte du tout</b>Plus fréquent. L’organisation ne l’a pas prévu.</li>
+        <li><b>Des objectifs long terme flous</b>On a tranché avant qu’il puisse faire quoi que ce soit.</li>
+      </ul>
     </div>
     <aside class="notes">
       <p>La réponse évidente, ce serait «&nbsp;de mauvais architectes&nbsp;». C’est parfois vrai.</p>
@@ -710,69 +764,98 @@
         <use href="#conway-links" x="476"/>
         <path class="wire" d="M676 280H748"/>
       </svg>
-      <img style="--x: -24px; --y: 128px; --h: 330px" src="assets/characters/conway.svg" alt="Melvin Conway, en costume cravate, la main ouverte.">
+      <img class="photo" style="--x: 0; --y: 0; --h: 240px; rotate: -1.5deg" src="assets/melvin-conway.jpeg" alt="Portrait de Melvin Conway, en noir et blanc.">
+      <p class="photo-caption" style="--x: 166px; --y: 196px"><b>Melvin<br>Conway</b></p>
+      <img class="photo" style="--x: 0; --y: 264px; --h: 180px; rotate: 1.5deg" src="assets/the-mythical-man-month.jpeg" alt="Couverture du livre The Mythical Man-Month, de Frederick P. Brooks, Jr.">
+      <p class="photo-caption" style="--x: 142px; --y: 318px; width: 136px">Le livre qui l’a popularisée<br><b>Frederick Brooks, 1975</b></p>
       <p class="bubble" style="--x: 176px; --y: 0; --w: 960px; --r: -.4deg; font-size: 23px">Une organisation conçoit des systèmes qui copient sa façon de communiquer<small>Melvin Conway, <i>How Do Committees Invent?</i>, 1968</small></p>
       <div class="mirror" style="--x: 290px; --y: 130px"><b>L’organisation</b></div>
       <div class="mirror" style="--x: 766px; --y: 130px"><b>Le logiciel</b></div>
       <p class="mirror-node" style="--x: 475px; --y: 144px"><img src="assets/characters/contracts.svg" alt="">Jean Registre</p>
       <p class="mirror-node" style="--x: 372px; --y: 290px"><img src="assets/characters/payment.svg" alt="">Jean Caisse</p>
       <p class="mirror-node" style="--x: 578px; --y: 290px"><img src="assets/characters/notifications.svg" alt="">Jean Voie</p>
-      <p class="mirror-node" style="--x: 951px; --y: 144px"><img src="assets/machines/contracts.svg" alt="">Contrats</p>
+      <p class="mirror-node" style="--x: 951px; --y: 144px"><img src="assets/machines/contracts.svg" alt="">Souscription</p>
       <p class="mirror-node" style="--x: 848px; --y: 290px"><img src="assets/machines/payment.svg" alt="">Paiement</p>
-      <p class="mirror-node" style="--x: 1054px; --y: 290px"><img src="assets/machines/notifications.svg" alt="">Notifications</p>
-      <p class="side-note" style="--x: 480px; --y: 438px; rotate: -1deg">Ton organigramme finit dans ton logiciel</p>
+      <p class="mirror-node" style="--x: 1054px; --y: 290px"><img src="assets/machines/notifications.svg" alt="">Notification</p>
+      <p class="side-note" style="--x: 480px; --y: 438px; rotate: -1deg">L’organigramme se retrouve dans le logiciel</p>
     </div>
     <aside class="notes">
-      <p>En 1968, l’informaticien Melvin Conway fait une observation&nbsp;: les organisations conçoivent des systèmes qui <strong>copient leur propre structure de communication</strong>. On l’appelle depuis la <strong>loi de Conway</strong>.</p>
-      <p>Regarde à gauche. Jean Registre parle à Jean Caisse et à Jean Voie, qui ne se parlent pas entre eux. À droite, leurs logiciels font exactement pareil.</p>
-      <p>Ça vaut pour le meilleur et pour le pire. Si deux équipes se parlent mal, leurs logiciels se parleront mal, <strong>même avec de très bons développeurs</strong>. Voyons ce que ça donne quand un nouveau besoin arrive.</p>
+      <p>En 1968, l’informaticien Melvin Conway fait une observation&nbsp;: les organisations conçoivent des systèmes qui <strong>copient leur propre structure de communication</strong>. C’est Frederick Brooks qui la popularise en 1975, dans <em>The Mythical Man-Month</em>, un classique sur la conduite des projets logiciels. Il l’appelle la <strong>loi de Conway</strong>, et le nom est resté.</p>
+      <p>À gauche, Jean Registre parle à Jean Caisse et à Jean Voie, qui ne se parlent pas entre eux. À droite, leurs logiciels font exactement pareil.</p>
+      <p>Ça vaut pour le meilleur et pour le pire. Si deux équipes se parlent mal, leurs logiciels se parleront mal, <strong>même avec de très bons développeurs</strong>. Voyons ce que ça donne quand l’entreprise crée de nouvelles équipes.</p>
     </aside>
   </section>
 
-  <section class="slide" data-section="3" aria-label="Un nouveau besoin arrive : la fraude" data-topic="Placer une nouvelle responsabilité">
-    <h2>Nouveau besoin&nbsp;: détecter la fraude</h2>
-    <div class="teams-wrap">
-      <p class="side-note warn">Chez qui&nbsp;?</p>
-      <div class="teams">
-        <div class="team-zone half"><b>En magasin</b>pour les vendeurs<img src="assets/decor/laptop.svg" alt=""></div>
-        <div class="team-zone half"><b>En ligne</b>pour les clients<img src="assets/decor/phone.svg" alt=""></div>
-        <div class="team-zone half"><b>Contrats</b>back-end<img src="assets/machines/contracts.svg" alt=""></div>
-        <div class="team-zone half"><b>Offres</b>back-end<img src="assets/machines/offers.svg" alt=""></div>
-        <div class="team-zone cross"><b>Transverse</b></div>
-      </div>
-      <div class="homeless"><img src="assets/machines/fraud.svg" alt="Le composant Antifraude, à cheval entre l’équipe Contrats et l’équipe Offres."></div>
-    </div>
-    <aside class="notes">
-      <p>Voici des équipes, chacune avec son périmètre. Un nouveau besoin arrive&nbsp;: détecter la fraude. <strong>Chez qui le mettre&nbsp;?</strong></p>
-      <p>Il a besoin des contrats, et aussi des offres. Le réflexe, c’est de le confier à l’équipe qui a de la place, ou de le couper en deux. On crée alors un composant à cheval sur deux équipes, dont personne n’est vraiment responsable.</p>
-      <p>C’est la <strong>loi de Conway</strong> à l’œuvre&nbsp;: le besoin est partagé entre deux équipes, alors le logiciel se retrouve coupé au même endroit.</p>
-    </aside>
-  </section>
-
-  <section class="slide" data-section="3" aria-label="On lui fait sa place">
-    <h2>On lui fait sa place</h2>
-    <div class="teams-wrap">
-      <p class="side-note">Une responsabilité, une équipe</p>
-      <div class="teams">
-        <div class="team-zone half"><b>En magasin</b>pour les vendeurs<img src="assets/decor/laptop.svg" alt=""></div>
-        <div class="team-zone half"><b>En ligne</b>pour les clients<img src="assets/decor/phone.svg" alt=""></div>
-        <div class="team-zone third"><b>Contrats</b>back-end<img src="assets/machines/contracts.svg" alt=""></div>
-        <div class="team-zone third welcomed"><b>Antifraude</b>back-end<img src="assets/machines/fraud.svg" alt=""></div>
-        <div class="team-zone third"><b>Offres</b>back-end<img src="assets/machines/offers.svg" alt=""></div>
-        <div class="team-zone cross"><b>Transverse</b></div>
+  <section class="slide halo avoid" data-section="3" aria-label="Exemple : créer une équipe par canal" data-topic="Quand les équipes façonnent le logiciel">
+    <h2>Exemple&nbsp;: créer une équipe par canal</h2>
+    <div class="scene" style="height: 410px; margin-top: 24px">
+      <p class="side-note quiet" style="--x: 190px; --y: -62px; rotate: -1.2deg">Parce que notre entreprise est déjà organisée comme ça</p>
+      <svg viewBox="0 0 1136 410" aria-hidden="true">
+        <g id="channel-links" fill="none" stroke="#14246b" stroke-width="4" stroke-linecap="round"><path d="M174 152L152 172"/><path d="M266 152L288 172"/></g>
+        <use href="#channel-links" x="696"/>
+        <!-- En annotation : ce que vit le client -->
+        <path class="annotation" d="M534 176Q500 178 458 202M472 188L456 203L477 207"/>
+      </svg>
+      <div class="mirror" style="--x: 0px; --y: 14px; width: 440px; height: 312px"><b>Équipe «&nbsp;Location en magasin&nbsp;»</b></div>
+      <p class="mirror-node" style="--x: 220px; --y: 30px"><img src="assets/decor/laptop.svg" alt="">Caisse</p>
+      <p class="mirror-node" style="--x: 110px; --y: 176px"><img src="assets/machines/contracts.svg" alt=""><span><i class="brick">Brique</i> souscription<br><i class="brick">en magasin</i></span></p>
+      <p class="mirror-node" style="--x: 330px; --y: 176px"><img src="assets/machines/payment.svg" alt=""><span><i class="brick">Brique</i> paiement<br><i class="brick">en magasin</i></span></p>
+      <div class="mirror" style="--x: 696px; --y: 14px; width: 440px; height: 312px"><b>Équipe «&nbsp;Location en ligne&nbsp;»</b></div>
+      <p class="mirror-node" style="--x: 916px; --y: 30px"><img src="assets/decor/phone.svg" alt="">Application</p>
+      <p class="mirror-node" style="--x: 806px; --y: 176px"><img src="assets/machines/contracts-duplicate.svg" alt=""><span><i class="brick">Brique</i> souscription<br><i class="brick">en ligne</i></span></p>
+      <p class="mirror-node" style="--x: 1026px; --y: 176px"><img src="assets/machines/payment-duplicate.svg" alt=""><span><i class="brick">Brique</i> paiement<br><i class="brick">en ligne</i></span></p>
+      <p class="side-note" style="--x: 456px; --y: 56px; font-size: 22px">J’ai loué en ligne,<br>je peux rendre en magasin&nbsp;?</p>
+      <img style="--x: 530px; --y: 122px; --h: 100px" src="assets/characters/customer.svg" alt="Le client.">
+      <p class="side-note warn" style="--x: 474px; --y: 232px; font-size: 22px">Souscription introuvable</p>
+      <div class="conclusion" style="--x: 0; --y: 346px">
+        <p class="subtitle">Créer une équipe, c’est déjà décider de l’architecture</p>
+        <p>Le faire sans architecte nous expose aux risques mentionnés précédemment</p>
       </div>
     </div>
     <aside class="notes">
-      <p>L’autre option&nbsp;: reconnaître que c’est <strong>une responsabilité à part entière</strong>, et lui faire sa place. Contrats et Offres gardent leur périmètre et répondent à ses questions.</p>
-      <p>Tu remarqueras que cette décision touche l’organisation autant que la technique. C’est pour ça qu’elle ne peut pas se prendre uniquement dans l’équipe de développement. <strong>Elle te concerne aussi</strong>.</p>
+      <p>L’entreprise décide de créer deux équipes&nbsp;: une pour la location en magasin, une pour la location en ligne. La décision paraît naturelle, puisque l’entreprise est déjà organisée comme ça. <strong>Les architectes n’ont pas été consultés</strong>.</p>
+      <p>Chaque équipe construit alors ce dont elle a besoin&nbsp;: ses souscriptions, son paiement. Tout existe en double. Un client qui a loué en ligne ne peut pas rendre son vélo en magasin, parce que le magasin ne connaît pas sa souscription. Et chaque évolution se paie deux fois.</p>
+      <p>Personne n’a choisi cette architecture. Elle découle de l’organigramme, comme le décrit la loi de Conway. C’est une tendance forte plutôt qu’une fatalité, mais <strong>créer une équipe, c’est déjà décider de l’architecture</strong>. Le faire sans architecte expose aux risques déjà vus&nbsp;: plus de développement, plus de maintenance, plus d’erreurs à gérer.</p>
     </aside>
   </section>
 
-  <!-- 4. Les travaux -->
-  <section class="slide chapter" data-section="4" aria-label="Les travaux">
+  <section class="slide halo prefer" data-section="3" aria-label="Mieux : créer une équipe par responsabilité" data-topic="Organiser les équipes par responsabilité">
+    <h2>Mieux&nbsp;: créer une équipe par responsabilité</h2>
+    <div class="scene" style="height: 440px; margin-top: 4px">
+      <svg viewBox="0 0 1136 440" aria-hidden="true">
+        <path class="wire" d="M468 98C502 100 520 116 530 144"/><path class="wire" d="M468 282C502 280 520 264 530 236"/>
+        <path class="wire" d="M816 190H878"/>
+        <!-- En annotation : ce que vit le client -->
+        <path class="annotation good" d="M150 172Q190 168 234 134M216 134L236 132L230 151"/>
+      </svg>
+      <p class="side-note" style="--x: 0; --y: 60px; font-size: 22px">J’ai loué en ligne,<br>je peux rendre en magasin&nbsp;?</p>
+      <img style="--x: 62px; --y: 126px; --h: 100px" src="assets/characters/customer.svg" alt="Le client.">
+      <p class="side-note good" style="--x: 10px; --y: 236px; font-size: 22px">Souscription retrouvée</p>
+      <div class="mirror" style="--x: 246px; --y: 14px; width: 214px; height: 158px"><b>Équipe magasin</b></div>
+      <div class="mirror" style="--x: 246px; --y: 204px; width: 214px; height: 158px"><b>Équipe en ligne</b></div>
+      <div class="mirror" style="--x: 540px; --y: 104px; width: 268px; height: 170px"><b>Équipe souscriptions</b></div>
+      <div class="mirror" style="--x: 886px; --y: 104px; width: 250px; height: 170px"><b>Équipe paiement</b></div>
+      <p class="mirror-node" style="--x: 353px; --y: 34px"><img src="assets/decor/laptop.svg" alt="">Caisse</p>
+      <p class="mirror-node" style="--x: 353px; --y: 224px"><img src="assets/decor/phone.svg" alt="">Application</p>
+      <p class="mirror-node" style="--x: 674px; --y: 130px"><img src="assets/machines/contracts.svg" alt=""><span><i class="brick">Brique</i> souscription</span></p>
+      <p class="mirror-node" style="--x: 1011px; --y: 130px"><img src="assets/machines/payment.svg" alt=""><span><i class="brick">Brique</i> paiement</span></p>
+      <div class="conclusion" style="--x: 0; --y: 380px">
+        <p class="subtitle">Une seule souscription, quel que soit le canal</p>
+        <p>Associer l’architecte dès la création des équipes évite de tout construire en double</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Même entreprise, autre découpage&nbsp;: <strong>une équipe par responsabilité</strong>. Le magasin et le site restent deux équipes, parce que ce sont deux métiers. Mais ils s’appuient sur les mêmes souscriptions et le même paiement.</p>
+      <p>Le client peut louer en ligne et rendre en magasin. Une nouvelle règle de location se développe une seule fois, pour les deux canaux.</p>
+      <p>On peut donc se servir de la loi de Conway&nbsp;: <strong>dessiner les équipes en fonction de l’architecture que l’on vise</strong>. C’est une décision de direction autant que de technique. D’où l’intérêt d’y associer un architecte avant de créer les équipes.</p>
+    </aside>
+  </section>
+
+  <!-- 4. Faire évoluer l’existant -->
+  <section class="slide chapter" data-section="4" aria-label="Faire évoluer l’existant">
     <img class="character" src="assets/characters/ceo-puzzled.svg" alt="La CEO, la main sous le menton, un point d’interrogation au-dessus de la tête.">
     <p class="chapter-eyebrow">Partie 4</p>
-    <p class="chapter-title">C’est facile, de faire <span class="chapter-accent">évoluer</span> un logiciel&nbsp;?</p>
+    <p class="chapter-title">Est-il facile de faire <span class="chapter-accent">évoluer</span> un&nbsp;logiciel&nbsp;?</p>
     <p class="chapter-lead">Ça dépend&nbsp;: quelqu’un vit dedans&nbsp;?</p>
     <aside class="notes">
       <p>«&nbsp;C’est juste un petit changement, pourquoi trois mois&nbsp;?&nbsp;» La question est légitime. La réponse dépend moins de la taille du changement que de <strong>ce qui tourne déjà</strong>.</p>
@@ -791,7 +874,7 @@
         </ul>
       </div>
       <div>
-        <h3><span>Tu vis dedans</span></h3>
+        <h3><span>Elle est habitée</span></h3>
         <ul class="gestures">
           <li><img src="assets/icons/spot.svg" alt="">Choisir où commencer, et où vivre pendant ce temps</li>
           <li><img src="assets/icons/move.svg" alt="">Déplacer les meubles</li>
@@ -804,9 +887,9 @@
       <img class="works-drawing" src="assets/decor/house-works.svg" alt="Une maison coupée en deux : à gauche le chantier, à droite les pièces où l’on continue de vivre, séparées par une bâche.">
     </div>
     <aside class="notes">
-      <p>Tu veux isoler une maison. Si elle est vide, c’est simple&nbsp;: tu isoles, et c’est fini.</p>
-      <p>Si tu vis dedans, le chantier change de nature. Il faut choisir par où commencer et dans quelles pièces vivre en attendant. Déplacer les meubles, bâcher ce qui reste, s’assurer que l’air est respirable. Et seulement ensuite, casser les cloisons et isoler.</p>
-      <p><strong>L’isolant posé est le même</strong>. Tout le reste du travail sert à te permettre de continuer à vivre.</p>
+      <p>Prenons une maison à isoler. Si elle est vide, c’est simple&nbsp;: on isole, et c’est fini.</p>
+      <p>Si elle est habitée, le chantier change de nature. Il faut choisir par où commencer et dans quelles pièces vivre en attendant. Déplacer les meubles, bâcher ce qui reste, s’assurer que l’air est respirable. Et seulement ensuite, casser les cloisons et isoler.</p>
+      <p><strong>L’isolant posé est le même</strong>. Tout le reste du travail sert à continuer d’y vivre.</p>
     </aside>
   </section>
 
@@ -871,42 +954,56 @@
     <aside class="notes">
       <p>Et le logiciel&nbsp;? C’est la même chose. Si rien ne tourne encore, on développe, on met en production, et c’est fini.</p>
       <p>Mais une version est déjà en service. Il faut donc <strong>repérer tout ce qui dépend d’elle</strong>&nbsp;: les applications, les autres logiciels, les équipes. Pour chacun, on cherche ce qui va casser et comment l’éviter. On fait vivre l’ancien et le nouveau côte à côte, et on prépare le retour arrière.</p>
-      <p>Reprends les trois listes&nbsp;: la maison, l’usine, le logiciel. À chaque fois, <strong>le chantier lui-même n’est qu’une ligne sur six</strong>. Le reste sert à continuer de vivre pendant les travaux.</p>
+      <p>Les trois listes se ressemblent&nbsp;: la maison, l’usine, le logiciel. À chaque fois, <strong>le chantier lui-même n’est qu’une ligne sur six</strong>. Le reste sert à continuer de vivre pendant les travaux.</p>
     </aside>
   </section>
 
   <!-- Pour finir -->
+  <section class="slide" aria-label="Ça paraît simple. Pourquoi est-ce si long ?" data-topic="Pourquoi est-ce si long ?">
+    <h2>Ça paraît simple. Pourquoi est-ce si long&nbsp;?</h2>
+    <div class="scene iceberg" style="height: 460px; margin-top: 4px">
+      <svg viewBox="0 0 1136 460" role="img" aria-label="Un iceberg. Au-dessus de l’eau, ma fonctionnalité, que la CEO regarde depuis sa barque. Sous l’eau, trois fois plus gros : d’autres briques à adapter, les choix passés, le service à maintenir.">
+        <rect x="-72" y="128" width="1280" height="398" fill="#DDF3FC"/>
+        <g stroke="#0f1c54" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M190 128H470L520 196L513 226L420 218L330 232L236 220L134 228L128 190Z" fill="#C3CCF6"/>
+          <path d="M134 228L236 220L330 232L420 218L513 226L504 262L460 324L396 316L320 328L250 314L188 324L140 262Z" fill="#8E9BF2"/>
+          <path d="M188 324L250 314L320 328L396 316L460 324L398 400L330 446L268 402Z" fill="#3643BA"/>
+          <path d="M204 128L248 70L294 44L330 8L370 50L408 74L452 128Z" fill="#fff"/>
+          <path d="M294 44L312 74L300 92M370 50L356 76" fill="none" stroke-width="3" stroke="#9aa3c4"/>
+        </g>
+        <image href="assets/characters/ceo-puzzled.svg" x="640" y="-12" width="116" height="145"/>
+        <path d="M622 92Q706 104 790 92L764 142H648Z" fill="#D9A66B" stroke="#0f1c54" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M-72 134Q-52 122 -32 134T8 134T48 134T88 134T128 134T168 134T208 134T248 134T288 134T328 134T368 134T408 134T448 134T488 134T528 134T568 134T608 134T648 134T688 134T728 134T768 134T808 134T848 134T888 134T928 134T968 134T1008 134T1048 134T1088 134T1128 134T1168 134T1208 134" fill="none" stroke="#5CC8F0" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="#0f1c54" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"><path d="M526 180H604"/><path d="M500 276H604"/><path d="M430 372H604"/></g>
+        <text x="328" y="112">Ma fonctionnalité</text>
+        <text x="326" y="184">D’autres briques à adapter</text><text x="324" y="280">Les choix passés</text>
+        <text x="326" y="362" fill="#fff">Le service</text><text x="326" y="386" fill="#fff">à maintenir</text>
+      </svg>
+      <p class="side-note" style="--x: 806px; --y: 36px">C’est juste un bouton, non&nbsp;?</p>
+      <p style="--x: 620px; --y: 166px">Chaque échange est à revoir et à tester</p>
+      <p style="--x: 620px; --y: 262px">Les contournements se paient à chaque évolution</p>
+      <p style="--x: 620px; --y: 358px">Il faut du provisoire et un retour arrière</p>
+      <p class="subtitle" style="--x: 620px; --y: 412px; width: 500px; font-size: 24px">Associer l’architecte avant de décider fait gagner du temps après</p>
+    </div>
+    <aside class="notes">
+      <p>«&nbsp;Ma fonctionnalité paraît si simple. Pourquoi est-ce si long&nbsp;?&nbsp;» C’est la question du début. On peut maintenant y répondre, en trois raisons.</p>
+      <p><strong>Elle touche plusieurs briques.</strong> Louer un vélo demande déjà six échanges. En modifier un, c’est souvent en revoir d’autres.</p>
+      <p><strong>Elle hérite des choix passés.</strong> Un couplage, un contournement, une équipe créée trop vite&nbsp;: chacun se paie à chaque évolution. Parfois, c’est long parce que l’architecture est mauvaise, et il faut le dire.</p>
+      <p><strong>Le service continue pendant les travaux.</strong> Il faut du provisoire, un plan B, un retour arrière. Le chantier lui-même n’est qu’une ligne sur six.</p>
+      <p>La prochaine fois qu’un délai vous surprend, demandez&nbsp;: <strong>«&nbsp;Qui vit dans la maison pendant les travaux&nbsp;?&nbsp;»</strong> Et pour gagner du temps, associez un architecte avant de décider plutôt qu’après.</p>
+    </aside>
+  </section>
+
   <section class="slide with-character" aria-label="Avoir une vue d’ensemble">
     <img class="character" src="assets/characters/architect-plan.svg" alt="L’architecte déplie fièrement un plan devant lui.">
     <p class="big">Voilà pourquoi un architecte logiciel doit avoir <span class="good-text">une vue d’ensemble</span> des processus.</p>
     <aside class="notes">
-      <p>Savoir qui dépend d’un logiciel, ça ne se voit pas en regardant ce logiciel tout seul. Il faut connaître les autres composants, les métiers, et les personnes qui font le lien entre eux.</p>
+      <p>Savoir qui dépend d’un logiciel, ça ne se voit pas en regardant ce logiciel tout seul. Il faut connaître les autres briques, les métiers, et les personnes qui font le lien entre eux.</p>
       <p>C’est pour ça qu’un architecte pose autant de questions sur le métier. <strong>Il dessine le plan de la maison</strong>, y compris les pièces où il n’y a pas de logiciel.</p>
     </aside>
   </section>
 
-  <section class="slide" aria-label="À retenir" data-topic="À retenir">
-    <h2>À retenir</h2>
-    <div class="takeaway">
-      <p class="subtitle" style="margin: 0; max-width: 700px; font-size: 29px; line-height: 1.3">Un logiciel automatise ce que des humains faisaient. <span class="good-text">L’organisation suit la même logique.</span></p>
-      <div class="same-logic" aria-hidden="true"><img src="assets/characters/contracts.svg" alt=""><i>=</i><img src="assets/machines/contracts.svg" alt=""></div>
-    </div>
-    <p class="subtitle" style="margin: 0">Faire évoluer un produit en service, c’est aussi&nbsp;:</p>
-    <ul class="tiles">
-      <li><img src="assets/icons/spot.svg" alt="">Comprendre ce qui doit changer chez nous</li>
-      <li><img src="assets/icons/spot.svg" alt="">Repérer qui dépend de nous, et comment</li>
-      <li><img src="assets/icons/move.svg" alt="">Construire du provisoire pour maintenir le service</li>
-      <li><img src="assets/icons/rollback.svg" alt="">Prévoir le retour arrière</li>
-    </ul>
-    <aside class="notes">
-      <p>Deux idées à garder.</p>
-      <p>La première&nbsp;: un logiciel automatise des échanges qui existaient entre des humains. <strong>Les questions d’organisation restent les mêmes</strong>&nbsp;: qui est responsable de quoi, et qui parle à qui&nbsp;?</p>
-      <p>La seconde&nbsp;: faire évoluer un produit en service demande bien plus que développer la nouveauté. Il faut comprendre, repérer, construire du provisoire, prévoir le retour arrière.</p>
-      <p>La prochaine fois qu’un délai te surprend, demande&nbsp;: <strong>«&nbsp;Qui vit dans la maison pendant les travaux&nbsp;?&nbsp;»</strong></p>
-    </aside>
-  </section>
-
-  <section class="slide finale" aria-label="Des questions ?" data-topic="Auteur et contact">
+  <section class="slide finale" aria-label="À vos plans !" data-topic="Auteur et contact">
     <div class="author">
       <img class="portrait" src="assets/maxime-ghignet.jpeg" alt="Portrait de Maxime GHIGNET" loading="lazy">
       <img class="signature" src="assets/maxime-signature-horizontal-couleur.svg" alt="Maxime GHIGNET, MGH Consulting">
@@ -915,12 +1012,13 @@
       <img class="team" src="assets/characters/team.svg" alt="Jean Loue, la CEO, l’architecte, une vendeuse et un magasinier, côte à côte.">
       <span class="thanks-bubble">Merci&nbsp;!</span>
     </div>
-    <h1>Des <span class="good-text">questions</span>&nbsp;?</h1>
+    <h1>À vos <span class="good-text">plans</span>&nbsp;!</h1>
     <p class="lead"><strong>Consultant indépendant · Produit &amp; Tech</strong><br>Des équipes plus autonomes,<br>des organisations plus efficaces.</p>
     <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Me retrouver sur LinkedIn ↗</a>
     <aside class="notes">
+      <p><strong>Et chez vous, qui a le plan d’ensemble&nbsp;?</strong> Prenez une évolution prévue ce trimestre et demandez qui en dépend. Si personne ne peut répondre, vous savez par où commencer.</p>
       <p>Je suis <strong>Maxime GHIGNET</strong>, consultant indépendant. J’aide les équipes Produit &amp; Tech à <strong>gagner en autonomie</strong> et les organisations à travailler plus efficacement.</p>
-      <p>Une question ou un retour d’expérience&nbsp;? <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Retrouve-moi sur LinkedIn ↗</a></p>
+      <p>Une question ou un retour d’expérience&nbsp;? <a href="https://www.linkedin.com/in/mghignet/" target="_blank" rel="noopener">Retrouvez-moi sur LinkedIn ↗</a></p>
     </aside>
   </section>
 
@@ -944,7 +1042,7 @@
 </nav>
 
 <script>
-  const SECTION_LABELS = ["Le principe", "Le logiciel", "Le couplage", "Les travaux"];
+  const SECTION_LABELS = ["Le principe", "De l’organisation au logiciel", "Les écueils", "Faire évoluer l’existant"];
 
   const stage = document.getElementById("stage");
   const tracker = document.getElementById("tracker");
@@ -1073,7 +1171,7 @@
       copyLink.textContent = "Lien copié ✓";
       setTimeout(() => { copyLink.textContent = "Copier le lien"; }, 1800);
     } catch {
-      window.prompt("Copie le lien de cette slide", location.href);
+      window.prompt("Copier le lien de cette slide", location.href);
     }
   });
 
